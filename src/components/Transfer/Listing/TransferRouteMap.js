@@ -2,10 +2,11 @@
 
 import React from 'react';
 import { FaMapLocationDot, FaLocationDot } from 'react-icons/fa6';
+import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
 import styles from './TransferRouteMap.module.css';
 
 export default function TransferRouteMap({ searchParams /* , transferCount = 0 */ }) {
-    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+    const { mapsApiKey, loading: mapsKeyLoading } = useGoogleMapsKey();
 
     const fromLat = searchParams?.pickupLatitude ?? searchParams?.fromLat;
     const fromLng = searchParams?.pickupLongitude ?? searchParams?.fromLng;
@@ -20,12 +21,12 @@ export default function TransferRouteMap({ searchParams /* , transferCount = 0 *
     const hasCoords = hasRouteCoords || hasPickupOnly;
 
     // All-round should still show full route + distance when both points exist.
-    const mapSrc = !apiKey
+    const mapSrc = !mapsApiKey
         ? null
         : hasRouteCoords
-            ? `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&mode=driving`
+            ? `https://www.google.com/maps/embed/v1/directions?key=${mapsApiKey}&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&mode=driving`
             : hasPickupOnly
-                ? `https://www.google.com/maps/embed/v1/view?key=${apiKey}&center=${fromLat},${fromLng}&zoom=14`
+                ? `https://www.google.com/maps/embed/v1/view?key=${mapsApiKey}&center=${fromLat},${fromLng}&zoom=14`
                 : null;
 
     return (
@@ -43,7 +44,9 @@ export default function TransferRouteMap({ searchParams /* , transferCount = 0 *
                 ) : (
                     <div className={styles.emptyState}>
                         <FaMapLocationDot />
-                        <span>Map preview unavailable</span>
+                        <span>
+                            {mapsKeyLoading ? 'Loading map…' : 'Map preview unavailable'}
+                        </span>
                     </div>
                 )}
 

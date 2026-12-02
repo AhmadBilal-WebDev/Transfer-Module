@@ -10,6 +10,7 @@ import {
     placeBelongsToCity,
     isWithinCityRadius,
 } from '@/util/transferLocationRestrict';
+import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
 
 export default function LocationPicker({
     label,
@@ -29,6 +30,7 @@ export default function LocationPicker({
     hideLabel = false,
     showActions = true,
 }) {
+    const { mapsApiKey } = useGoogleMapsKey();
     const [isLoadingGPS, setIsLoadingGPS] = useState(false);
     const [locationDetails, setLocationDetails] = useState({
         address: value || '',
@@ -287,20 +289,35 @@ export default function LocationPicker({
                     )}
 
                     <div className={styles.protocolInputWrap}>
-                        <Autocomplete
-                            key={`loc-${name}-${restrictCity || 'any'}-${restrictLat || 0}-${restrictLng || 0}`}
-                            apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
-                            placeholder={
-                                placeholder ||
-                                (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
-                            }
-                            className={`${styles.protocolInput} ${error ? styles.inputError : ""}`}
-                            name={name}
-                            value={locationDetails.address}
-                            onChange={handleInputChange}
-                            onPlaceSelected={handlePlaceSelected}
-                            options={autocompleteOptions}
-                        />
+                        {mapsApiKey ? (
+                            <Autocomplete
+                                key={`loc-${name}-${restrictCity || 'any'}-${restrictLat || 0}-${restrictLng || 0}`}
+                                apiKey={mapsApiKey}
+                                placeholder={
+                                    placeholder ||
+                                    (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
+                                }
+                                className={`${styles.protocolInput} ${error ? styles.inputError : ""}`}
+                                name={name}
+                                value={locationDetails.address}
+                                onChange={handleInputChange}
+                                onPlaceSelected={handlePlaceSelected}
+                                options={autocompleteOptions}
+                            />
+                        ) : (
+                            <input
+                                type="text"
+                                name={name}
+                                className={`${styles.protocolInput} ${error ? styles.inputError : ""}`}
+                                placeholder={
+                                    placeholder ||
+                                    (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
+                                }
+                                value={locationDetails.address}
+                                onChange={handleInputChange}
+                                autoComplete="off"
+                            />
+                        )}
                     </div>
 
                     {showActions && (
@@ -350,20 +367,35 @@ export default function LocationPicker({
 
             <div className={styles.row}>
                 <div className={styles.inputWrap}>
-                    <Autocomplete
-                        key={`loc-${name}-${restrictCity || 'any'}-${restrictLat || 0}-${restrictLng || 0}`}
-                        apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
-                        placeholder={
-                            placeholder ||
-                            (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
-                        }
-                        className={`${styles.input} ${error ? styles.inputError : ""}`}
-                        name={name}
-                        value={locationDetails.address}
-                        onChange={handleInputChange}
-                        onPlaceSelected={handlePlaceSelected}
-                        options={autocompleteOptions}
-                    />
+                    {mapsApiKey ? (
+                        <Autocomplete
+                            key={`loc-${name}-${restrictCity || 'any'}-${restrictLat || 0}-${restrictLng || 0}`}
+                            apiKey={mapsApiKey}
+                            placeholder={
+                                placeholder ||
+                                (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
+                            }
+                            className={`${styles.input} ${error ? styles.inputError : ""}`}
+                            name={name}
+                            value={locationDetails.address}
+                            onChange={handleInputChange}
+                            onPlaceSelected={handlePlaceSelected}
+                            options={autocompleteOptions}
+                        />
+                    ) : (
+                        <input
+                            type="text"
+                            name={name}
+                            className={`${styles.input} ${error ? styles.inputError : ""}`}
+                            placeholder={
+                                placeholder ||
+                                (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
+                            }
+                            value={locationDetails.address}
+                            onChange={handleInputChange}
+                            autoComplete="off"
+                        />
+                    )}
                     {error && <p className={styles.error}>{error}</p>}
                 </div>
 

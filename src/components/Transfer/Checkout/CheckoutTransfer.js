@@ -23,8 +23,29 @@ import { useJsApiLoader } from '@react-google-maps/api';
 import PriceDisplay from '@/components/Currency/PriceDisplay';
 import { formatTransferServiceValue } from '@/util/formatTransferServiceValue';
 import { isTransferProvider } from '@/util/transferProviders';
+import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
+import {
+    GOOGLE_MAPS_LIBRARIES,
+    GOOGLE_MAPS_SCRIPT_ID,
+    lockMapsApiKey,
+} from '@/lib/googleMapsLoader';
 import { playfair, inter } from '@/lib/fonts';
 import styles from "./CheckoutTransfer.module.css";
+
+/**
+ * Mounts Google Maps loader only after a real API key is available.
+ * Avoids: "Loader must not be called again with different options"
+ * (empty key → decrypted key).
+ */
+function MapsScriptGate({ apiKey, children }) {
+    const stableKey = lockMapsApiKey(apiKey);
+    const { isLoaded } = useJsApiLoader({
+        id: GOOGLE_MAPS_SCRIPT_ID,
+        googleMapsApiKey: stableKey,
+        libraries: GOOGLE_MAPS_LIBRARIES,
+    });
+    return children(isLoaded);
+}
 
 const splitPlace = (value) => {
     const text = String(value || '').trim();
@@ -38,6 +59,7 @@ const splitPlace = (value) => {
 };
 
 export default function CheckoutTransfer({ transferDetail, selectedExtras = [], onSelectedExtrasChange }) {
+    const { mapsApiKey } = useGoogleMapsKey();
     const [errors, setErrors] = useState({});
     const router = useRouter();
     const { currency, rates } = useCurrency();
@@ -66,12 +88,17 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
     const [paymentMethod, setPaymentMethod] = useState(null); // 'bank_transfer' | 'stripe'
     const [copiedField, setCopiedField] = useState(null);
 
-    // Reset bank_transfer selection if provider is not custom (name or code)
+    // Reset bank_transfer if provider is not custom (name || code: custom || C00T0001T)
+    const isCustomProvider = isTransferProvider(
+        [transferDetail?.provider, transferDetail?.transfer_type_code],
+        'custom',
+    );
+
     useEffect(() => {
-        if (paymentMethod === 'bank_transfer' && !isTransferProvider(transferDetail?.provider, 'custom')) {
+        if (paymentMethod === 'bank_transfer' && !isCustomProvider) {
             setPaymentMethod(null);
         }
-    }, [transferDetail?.provider]);
+    }, [paymentMethod, isCustomProvider]);
 
     // Location states
     const [pickupLocation, setPickupLocation] = useState({
@@ -88,11 +115,6 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
         isOpen: false,
         type: null, // 'pickup' or 'dropoff'
         initialLocation: null
-    });
-
-    const { isLoaded } = useJsApiLoader({
-        googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
-        libraries: ['places'],
     });
 
     // Check if pickup or dropoff is an airport (selected location or original search)
@@ -754,7 +776,7 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
         );
     };
 
-    return (
+    const renderCheckout = (isLoaded) => (
 
         <div className={styles.formWrapper}>
             <LeadDetail setFormData={setFormData} />
@@ -1334,18 +1356,30 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
                                     <label className={styles.leadLabel}>
                                         Address <span className={styles.required}>*</span>
                                     </label>
-                                    <Autocomplete
-                                        apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
-                                        placeholder="House No. / Street "
-                                        className={`${styles.leadInput} ${errors.address ? styles.inputError : ''}`}
-                                        name="address"
-                                        value={formData.address}
-                                        onChange={handleChange}
-                                        onPlaceSelected={handlePlaceSelected}
-                                        options={{
-                                            types: ['geocode', 'establishment'],
-                                        }}
-                                    />
+                                    {mapsApiKey ? (
+                                        <Autocomplete
+                                            apiKey={mapsApiKey}
+                                            placeholder="House No. / Street "
+                                            className={`${styles.leadInput} ${errors.address ? styles.inputError : ''}`}
+                                            name="address"
+                                            value={formData.address}
+                                            onChange={handleChange}
+                                            onPlaceSelected={handlePlaceSelected}
+                                            options={{
+                                                types: ['geocode', 'establishment'],
+                                            }}
+                                        />
+                                    ) : (
+                                        <input
+                                            type="text"
+                                            name="address"
+                                            placeholder="House No. / Street "
+                                            className={`${styles.leadInput} ${errors.address ? styles.inputError : ''}`}
+                                            value={formData.address}
+                                            onChange={handleChange}
+                                            autoComplete="off"
+                                        />
+                                    )}
                                     {errors.address && <p className={styles.errorText}>{errors.address}</p>}
                                 </div>
 
@@ -1559,8 +1593,8 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
                                 </span>
                             </div>
 
-                            <div className={`${styles.paymentOptions} ${!isTransferProvider(transferDetail?.provider, 'custom') ? styles.paymentOptionsSingle : ''}`}>
-                                {isTransferProvider(transferDetail?.provider, 'custom') && (
+                            <div className={`${styles.paymentOptions} ${!isCustomProvider ? styles.paymentOptionsSingle : ''}`}>
+                                {isCustomProvider && (
                                     <div
                                         onClick={() => setPaymentMethod('bank_transfer')}
                                         className={`${styles.paymentOption} ${paymentMethod === 'bank_transfer' ? styles.paymentOptionActive : ''}`}
@@ -1717,5 +1751,16 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
             })()}
         </div>
 
-    )
+    );
+
+    // Wait for decrypted key before mounting useJsApiLoader (stable options only)
+    if (!mapsApiKey) {
+        return renderCheckout(false);
+    }
+
+    return (
+        <MapsScriptGate apiKey={mapsApiKey}>
+            {(isLoaded) => renderCheckout(isLoaded)}
+        </MapsScriptGate>
+    );
 }

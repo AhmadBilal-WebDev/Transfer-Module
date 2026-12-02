@@ -22,7 +22,6 @@ export default function SearchBar() {
         data={vehicleNames || []}
         leftSection={<FaSearch size={12} />}
         leftSectionPointerEvents="none"
-        searchable
         withScrollArea={false}
         maxDropdownHeight={200}
         comboboxProps={{

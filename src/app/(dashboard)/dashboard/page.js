@@ -149,6 +149,20 @@ function getPickupDateLabel(booking) {
   return moment(dateRaw).format("MMM DD, YYYY");
 }
 
+/** Map API/listing statuses onto filter keys (tentative → pending/incomplete). */
+function normalizeStatusKey(raw) {
+  const status = String(raw || "").toLowerCase().trim();
+  if (!status) return "";
+  if (status === "tentative") return "pending";
+  return status;
+}
+
+function statusFilterLabel(key) {
+  if (key === "all") return "All";
+  if (key === "pending") return "Incomplete";
+  return key.charAt(0).toUpperCase() + key.slice(1);
+}
+
 export default function TransferBookingsPage() {
   const { data: session } = useSession();
   const router = useNextRouter();
@@ -245,12 +259,10 @@ export default function TransferBookingsPage() {
         ?.toLowerCase()
         .includes(searchQuery.toLowerCase());
 
-    const status = booking?.booking_status?.toLowerCase() || "";
+    const status = normalizeStatusKey(booking?.booking_status);
     const matchesStatus =
       selectedStatus === "all" ||
-      status === selectedStatus.toLowerCase() ||
-      (selectedStatus === "pending" &&
-        (status === "pending" || status === "tentative"));
+      status === selectedStatus.toLowerCase();
 
     let matchesDateRange = true;
     if (dateRange[0] && dateRange[1]) {
@@ -302,50 +314,99 @@ export default function TransferBookingsPage() {
     return upcoming[0] || null;
   }, [bookings]);
 
+  // Counts from API meta response (not client-side tally)
   const totalCount = Number(meta?.total_count) || 0;
   const confirmedCount = Number(meta?.confirmed_count) || 0;
-  const tentativeCount = Number(meta?.tentative_count) || 0;
+  const pendingCount = Number(meta?.pending_count) || 0;
   const cancelledCount = Number(meta?.cancelled_count) || 0;
+  const paidCount = Number(meta?.paid_count) || 0;
   const pct = (value) =>
     totalCount > 0 ? Math.round((Number(value) / totalCount) * 100) : 0;
 
-  const statCards = [
-    {
-      key: "total",
-      label: "Total transfers",
-      value: totalCount,
-      tone: "primary",
-      icon: <FaBus size={16} />,
-      foot: "All bookings on your account",
-    },
-    {
-      key: "confirmed",
-      label: "Confirmed",
-      value: confirmedCount,
-      tone: "confirmed",
-      icon: <FaCheckCircle size={16} />,
-      percent: pct(confirmedCount),
-      foot: `${pct(confirmedCount)}% of all transfers`,
-    },
-    {
-      key: "tentative",
-      label: "Tentative",
-      value: tentativeCount,
-      tone: "tentative",
-      icon: <FaClock size={16} />,
-      percent: pct(tentativeCount),
-      foot: `${pct(tentativeCount)}% awaiting confirmation`,
-    },
-    {
-      key: "cancelled",
-      label: "Cancelled",
-      value: cancelledCount,
-      tone: "cancelled",
-      icon: <FaTimesCircle size={16} />,
-      percent: pct(cancelledCount),
-      foot: `${pct(cancelledCount)}% of all transfers`,
-    },
-  ];
+  // Status chips only for statuses present in the current listing
+  const statusFilters = useMemo(() => {
+    const keys = new Set();
+    (bookings || []).forEach((booking) => {
+      const key = normalizeStatusKey(booking?.booking_status);
+      if (key) keys.add(key);
+    });
+    const preferred = ["confirmed", "paid", "pending", "cancelled"];
+    const ordered = preferred.filter((key) => keys.has(key));
+    const extras = Array.from(keys).filter((key) => !preferred.includes(key));
+    return ["all", ...ordered, ...extras];
+  }, [bookings]);
+
+  useEffect(() => {
+    if (selectedStatus !== "all" && !statusFilters.includes(selectedStatus)) {
+      setSelectedStatus("all");
+    }
+  }, [statusFilters, selectedStatus]);
+
+  const statCards = useMemo(() => {
+    const cards = [
+      {
+        key: "all",
+        filterKey: "all",
+        label: "Total transfers",
+        value: totalCount,
+        tone: "primary",
+        icon: <FaBus size={16} />,
+        foot: "All bookings on your account",
+      },
+      {
+        key: "confirmed",
+        filterKey: "confirmed",
+        label: "Confirmed",
+        value: confirmedCount,
+        tone: "confirmed",
+        icon: <FaCheckCircle size={16} />,
+        percent: pct(confirmedCount),
+        foot: `${pct(confirmedCount)}% of all transfers`,
+      },
+      {
+        key: "pending",
+        filterKey: "pending",
+        label: "Incomplete",
+        value: pendingCount,
+        tone: "tentative",
+        icon: <FaClock size={16} />,
+        percent: pct(pendingCount),
+        foot: `${pct(pendingCount)}% awaiting confirmation`,
+      },
+      {
+        key: "cancelled",
+        filterKey: "cancelled",
+        label: "Cancelled",
+        value: cancelledCount,
+        tone: "cancelled",
+        icon: <FaTimesCircle size={16} />,
+        percent: pct(cancelledCount),
+        foot: `${pct(cancelledCount)}% of all transfers`,
+      },
+    ];
+
+    // if (paidCount > 0 || statusFilters.includes("paid")) {
+    //   cards.splice(2, 0, {
+    //     key: "paid",
+    //     filterKey: "paid",
+    //     label: "Paid",
+    //     value: paidCount,
+    //     tone: "confirmed",
+    //     icon: <FaCheckCircle size={16} />,
+    //     percent: pct(paidCount),
+    //     foot: `${pct(paidCount)}% paid transfers`,
+    //   });
+    // }
+
+    return cards;
+  }, [
+    totalCount,
+    confirmedCount,
+    pendingCount,
+    cancelledCount,
+    paidCount,
+    statusFilters,
+  ]);
 
   const statusBadgeClass = {
     confirmed: "bk-badge-confirmed",
@@ -415,32 +476,38 @@ export default function TransferBookingsPage() {
         <TransfersHubHero session={session} nextPickup={nextPickup} />
 
         <div className={`royalane-stat-grid ${plusJakarta.className}`}>
-          {statCards.map((s) => (
-            <article
-              key={s.key}
-              className={`royalane-stat-card royalane-stat-card--${s.tone}`}
-            >
-              <div className="royalane-stat-head">
-                <p className="royalane-stat-label">{s.label}</p>
-                <span className="royalane-stat-icon" aria-hidden="true">
-                  {s.icon}
-                </span>
-              </div>
-              <p className="royalane-stat-value">{s.value ?? 0}</p>
-              {typeof s.percent === "number" ? (
-                <div
-                  className="royalane-stat-bar"
-                  role="progressbar"
-                  aria-valuenow={s.percent}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  <span style={{ width: `${s.percent}%` }} />
+          {statCards.map((s) => {
+            const isActive = selectedStatus === s.filterKey;
+            return (
+              <button
+                key={s.key}
+                type="button"
+                className={`royalane-stat-card royalane-stat-card--${s.tone}${isActive ? " is-active" : ""}`}
+                onClick={() => setSelectedStatus(s.filterKey)}
+                aria-pressed={isActive}
+              >
+                <div className="royalane-stat-head">
+                  <p className="royalane-stat-label">{s.label}</p>
+                  <span className="royalane-stat-icon" aria-hidden="true">
+                    {s.icon}
+                  </span>
                 </div>
-              ) : null}
-              <p className="royalane-stat-foot">{s.foot}</p>
-            </article>
-          ))}
+                <p className="royalane-stat-value">{s.value ?? 0}</p>
+                {typeof s.percent === "number" ? (
+                  <div
+                    className="royalane-stat-bar"
+                    role="progressbar"
+                    aria-valuenow={s.percent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <span style={{ width: `${s.percent}%` }} />
+                  </div>
+                ) : null}
+                <p className="royalane-stat-foot">{s.foot}</p>
+              </button>
+            );
+          })}
         </div>
 
         <div className={`bk-table-card royalane-tb-card ${plusJakarta.className}`}>
@@ -458,7 +525,7 @@ export default function TransferBookingsPage() {
                 />
               </div>
               <div className="royalane-status-chips" role="tablist" aria-label="Status filter">
-                {["all", "confirmed", "pending", "cancelled"].map((s) => (
+                {statusFilters.map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -467,7 +534,7 @@ export default function TransferBookingsPage() {
                     className={`royalane-status-chip ${selectedStatus === s ? "is-active" : ""}`}
                     onClick={() => setSelectedStatus(s)}
                   >
-                    {s === "all" ? "All" : s.charAt(0).toUpperCase() + s.slice(1)}
+                    {statusFilterLabel(s)}
                   </button>
                 ))}
               </div>
@@ -551,8 +618,8 @@ export default function TransferBookingsPage() {
                   </tr>
                 ) : (
                   visibleBookings.map((booking, index) => {
-                    const st = booking?.booking_status?.toLowerCase() || "";
-                    const badgeClass = statusBadgeClass[st] || "bk-badge-default";
+                    const st = normalizeStatusKey(booking?.booking_status);
+                    const badgeClass = statusBadgeClass[st] || statusBadgeClass[booking?.booking_status?.toLowerCase()] || "bk-badge-default";
                     const paymentStatus = booking?.payment_status?.toLowerCase() || "";
                     const paymentBadgeClass =
                       statusBadgeClass[paymentStatus] || "bk-badge-default";
@@ -616,7 +683,7 @@ export default function TransferBookingsPage() {
                         </td>
                         <td className="bk-td-status">
                           <span className={`bk-status-badge ${badgeClass}`}>
-                            {st ? st.charAt(0).toUpperCase() + st.slice(1) : "—"}
+                            {st ? statusFilterLabel(st) : "—"}
                           </span>
                           {paymentStatus ? (
                             <span className={`bk-status-badge ${paymentBadgeClass}`}>
@@ -682,8 +749,8 @@ export default function TransferBookingsPage() {
               <p className="bk-empty-state">No bookings found matching your filters.</p>
             ) : (
               visibleBookings.map((booking, index) => {
-                const st = booking?.booking_status?.toLowerCase() || "";
-                const badgeClass = statusBadgeClass[st] || "bk-badge-default";
+                const st = normalizeStatusKey(booking?.booking_status);
+                const badgeClass = statusBadgeClass[st] || statusBadgeClass[booking?.booking_status?.toLowerCase()] || "bk-badge-default";
                 const code = booking?.invoice_number || booking?.booking_reference || "—";
                 const guestName = [
                   booking?.lead_passenger?.first_name,
@@ -704,7 +771,7 @@ export default function TransferBookingsPage() {
                     <div className="royalane-tb-mobile-top">
                       <span className="royalane-tb-invoice">{code}</span>
                       <span className={`bk-status-badge ${badgeClass}`}>
-                        {st ? st.charAt(0).toUpperCase() + st.slice(1) : "—"}
+                        {st ? statusFilterLabel(st) : "—"}
                       </span>
                     </div>
                     <p className="royalane-tb-mobile-guest">{guestName || "—"}</p>

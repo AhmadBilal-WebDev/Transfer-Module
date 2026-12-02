@@ -16,11 +16,15 @@ import { notifications } from "@mantine/notifications";
 import PriceDisplay from "@/components/Currency/PriceDisplay";
 import { ConvertPrice } from "@/components/Currency/ConvertPrice";
 import { useCurrency } from "@/util/currency";
+import useGoogleMapsKey from "@/hooks/useGoogleMapsKey";
+import {
+  GOOGLE_MAPS_LIBRARIES,
+  GOOGLE_MAPS_SCRIPT_ID,
+  lockMapsApiKey,
+} from "@/lib/googleMapsLoader";
 import FilterSection from "./FilterSection";
 import styles from "./Activities.module.css";
 import ActivityLoader from "./ActivityLoader";
-
-const GOOGLE_MAPS_LIBRARIES = ['places'];
 
 const slugifyCity = (name) =>
   name
@@ -212,14 +216,34 @@ function SuggestionThumbnail({ label, photoUrl }) {
   );
 }
 
+function ActivitiesMapsGate({ apiKey, children }) {
+  const stableKey = lockMapsApiKey(apiKey);
+  const { isLoaded } = useJsApiLoader({
+    id: GOOGLE_MAPS_SCRIPT_ID,
+    googleMapsApiKey: stableKey,
+    libraries: GOOGLE_MAPS_LIBRARIES,
+  });
+  return children(isLoaded);
+}
+
 function Main() {
+  const { mapsApiKey } = useGoogleMapsKey();
+
+  if (!mapsApiKey) {
+    return <MainBody isGoogleLoaded={false} />;
+  }
+
+  return (
+    <ActivitiesMapsGate apiKey={mapsApiKey}>
+      {(isGoogleLoaded) => <MainBody isGoogleLoaded={isGoogleLoaded} />}
+    </ActivitiesMapsGate>
+  );
+}
+
+function MainBody({ isGoogleLoaded }) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
-  const { isLoaded: isGoogleLoaded } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
-    libraries: GOOGLE_MAPS_LIBRARIES,
-  });
   const { currency, rates } = useCurrency();
   const [isLoading, setIsLoading] = useState(true);
   const [activityList, setActivityList] = useState([]);

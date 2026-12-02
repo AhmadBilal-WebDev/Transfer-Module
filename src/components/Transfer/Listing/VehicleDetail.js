@@ -14,6 +14,7 @@ import { ConvertPrice } from '@/components/Currency/ConvertPrice';
 import { useCurrency } from '@/util/currency';
 import { formatTransferServiceValue } from '@/util/formatTransferServiceValue';
 import { isTransferProvider } from '@/util/transferProviders';
+import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
 import moment from 'moment';
 import { playfair, inter } from '@/lib/fonts';
 import styles from './VehicleDetail.module.css';
@@ -66,9 +67,14 @@ export default function VehicleDetail({
     searchParams,
 }) {
     const { currency, rates } = useCurrency();
+    const { mapsApiKey } = useGoogleMapsKey();
 
+    // Match provider name OR code: custom || C00T0001T
     const isCustom =
-        isTransferProvider(selectedTransferDetail?.provider, 'custom') ||
+        isTransferProvider(
+            [selectedTransferDetail?.provider, selectedTransferDetail?.transfer_type_code],
+            'custom',
+        ) ||
         String(selectedTransferDetail?.transfer_type_code || '').toUpperCase() === 'CUSTOM';
 
     const serviceInfo = Array.isArray(selectedTransferDetail?.service_information)
@@ -345,18 +351,17 @@ export default function VehicleDetail({
         vehicle?.vehicle_model ||
         '';
 
-    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
     const fromLat = searchParams?.pickupLatitude ?? searchParams?.fromLat;
     const fromLng = searchParams?.pickupLongitude ?? searchParams?.fromLng;
     const toLat = searchParams?.dropoffLatitude ?? searchParams?.toLat;
     const toLng = searchParams?.dropoffLongitude ?? searchParams?.toLng;
     const hasRouteCoords = Boolean(fromLat && fromLng && toLat && toLng);
     const hasPickupOnly = Boolean(fromLat && fromLng);
-    const mapSrc = apiKey
+    const mapSrc = mapsApiKey
         ? (hasRouteCoords
-            ? `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&mode=driving`
+            ? `https://www.google.com/maps/embed/v1/directions?key=${mapsApiKey}&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&mode=driving`
             : hasPickupOnly
-                ? `https://www.google.com/maps/embed/v1/view?key=${apiKey}&center=${fromLat},${fromLng}&zoom=14`
+                ? `https://www.google.com/maps/embed/v1/view?key=${mapsApiKey}&center=${fromLat},${fromLng}&zoom=14`
                 : null)
         : null;
 

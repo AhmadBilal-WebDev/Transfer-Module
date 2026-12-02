@@ -6,9 +6,23 @@ import { useRouter } from "next/navigation";
 import { useJsApiLoader } from "@react-google-maps/api";
 import moment from "moment";
 import { FaCalendarAlt, FaSearch, FaMapMarkerAlt } from "react-icons/fa";
+import useGoogleMapsKey from "@/hooks/useGoogleMapsKey";
+import {
+  GOOGLE_MAPS_LIBRARIES,
+  GOOGLE_MAPS_SCRIPT_ID,
+  lockMapsApiKey,
+} from "@/lib/googleMapsLoader";
 import styles from "@/components/Activities/Listing/Activities.module.css";
 
-const GOOGLE_MAPS_LIBRARIES = ['places'];
+function ActivitySearchMapsGate({ apiKey, children }) {
+  const stableKey = lockMapsApiKey(apiKey);
+  const { isLoaded } = useJsApiLoader({
+    id: GOOGLE_MAPS_SCRIPT_ID,
+    googleMapsApiKey: stableKey,
+    libraries: GOOGLE_MAPS_LIBRARIES,
+  });
+  return children(isLoaded);
+}
 
 const slugifyCity = (name) =>
   name
@@ -46,11 +60,21 @@ function SuggestionThumbnail({ label, photoUrl }) {
 };
 
 export default function ActivitySearch() {
+  const { mapsApiKey } = useGoogleMapsKey();
+
+  if (!mapsApiKey) {
+    return <ActivitySearchBody isGoogleLoaded={false} />;
+  }
+
+  return (
+    <ActivitySearchMapsGate apiKey={mapsApiKey}>
+      {(isGoogleLoaded) => <ActivitySearchBody isGoogleLoaded={isGoogleLoaded} />}
+    </ActivitySearchMapsGate>
+  );
+}
+
+function ActivitySearchBody({ isGoogleLoaded }) {
   const router = useRouter();
-  const { isLoaded: isGoogleLoaded } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
-    libraries: GOOGLE_MAPS_LIBRARIES,
-  });
   const [formData, setFormData] = useState({ name: null, date: null });
   const [destinations, setDestinations] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');

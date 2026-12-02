@@ -1,26 +1,47 @@
-/** Transfer provider name ↔ code aliases (match either). */
+/** Canonical transfer provider codes. */
+export const TRANSFER_PROVIDER_CODES = {
+  custom: 'C00T0001T',
+  hotelbeds: 'H00T0002B',
+};
+
+/**
+ * Transfer provider name ↔ code aliases.
+ * Match either name OR code (case-insensitive).
+ */
 export const TRANSFER_PROVIDER_ALIASES = {
-  custom: ['custom', 'C00H0001H'],
-  synchtravel: ['synchtravel', 'S00H0002T'],
-  hotelbeds: ['hotelbeds', 'H00H0003B'],
-  hotelston: ['hotelston', 'H00H0004S'],
-  liteapi: ['liteapi', 'L00H0005A'],
-  travelenda: ['travelenda', 'T00H0006L'],
-  ratehawk: ['ratehawk', 'R00H0007H'],
+  custom: ['custom', TRANSFER_PROVIDER_CODES.custom],
+  hotelbeds: ['hotelbeds', TRANSFER_PROVIDER_CODES.hotelbeds],
 };
 
 /**
  * True if `provider` equals the given provider name OR its code.
- * @param {string|null|undefined} provider
+ *
+ * @param {string|null|undefined|Array<string|null|undefined>} provider
+ *        Single value, or multiple candidate fields (OR across them),
+ *        e.g. `[detail.provider, detail.transfer_type_code]`.
  * @param {keyof typeof TRANSFER_PROVIDER_ALIASES} name
+ * @returns {boolean}
+ *
+ * @example
+ * isTransferProvider(detail.provider, 'custom')
+ * // true when provider is "custom" || "C00T0001T"
+ *
+ * isTransferProvider(detail.provider, 'hotelbeds')
+ * // true when provider is "hotelbeds" || "H00T0002B"
  */
 export function isTransferProvider(provider, name) {
-  const value = String(provider ?? '').trim().toLowerCase();
-  if (!value) return false;
-
   const key = String(name ?? '').trim().toLowerCase();
   const aliases = TRANSFER_PROVIDER_ALIASES[key];
-  if (!aliases?.length) return value === key;
+  const aliasList = aliases?.length ? aliases : key ? [key] : [];
+  if (!aliasList.length) return false;
 
-  return aliases.some((alias) => alias.toLowerCase() === value);
+  const normalizedAliases = aliasList.map((alias) => String(alias).trim().toLowerCase());
+  const values = Array.isArray(provider) ? provider : [provider];
+
+  return values.some((raw) => {
+    const value = String(raw ?? '').trim().toLowerCase();
+    if (!value) return false;
+    // name || code
+    return normalizedAliases.some((alias) => alias === value);
+  });
 }

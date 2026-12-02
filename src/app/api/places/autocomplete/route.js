@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
+import { getMapsApiKey } from '@/lib/get-maps-api-key';
 
 export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const input = searchParams.get('input');
-    
+
     if (!input) {
         return NextResponse.json({ error: 'Input is required' }, { status: 400 });
     }
@@ -11,13 +12,19 @@ export async function GET(request) {
     const types = searchParams.get('types');
 
     try {
-        let url = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(input)}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`;
+        const apiKey = await getMapsApiKey();
+        const params = new URLSearchParams({
+            input,
+            key: apiKey,
+        });
         if (types) {
-            url += `&types=${encodeURIComponent(types)}`;
+            params.set('types', types);
         }
 
-        const response = await fetch(url);
-        
+        const response = await fetch(
+            `https://maps.googleapis.com/maps/api/place/autocomplete/json?${params.toString()}`
+        );
+
         const data = await response.json();
         return NextResponse.json(data);
     } catch (error) {
