@@ -1,12 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { FaMapLocationDot, FaLocationDot } from 'react-icons/fa6';
-import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
+import {
+    buildMapsPreviewSrc,
+    buildKeylessMapsEmbedSrc,
+} from '@/lib/maps-preview-url';
 import styles from './TransferRouteMap.module.css';
 
 export default function TransferRouteMap({ searchParams /* , transferCount = 0 */ }) {
-    const { mapsApiKey, loading: mapsKeyLoading } = useGoogleMapsKey();
+    const [previewFailed, setPreviewFailed] = useState(false);
 
     const fromLat = searchParams?.pickupLatitude ?? searchParams?.fromLat;
     const fromLng = searchParams?.pickupLongitude ?? searchParams?.fromLng;
@@ -20,21 +23,50 @@ export default function TransferRouteMap({ searchParams /* , transferCount = 0 *
     const hasPickupOnly = Boolean(fromLat && fromLng);
     const hasCoords = hasRouteCoords || hasPickupOnly;
 
-    // All-round should still show full route + distance when both points exist.
-    const mapSrc = !mapsApiKey
-        ? null
-        : hasRouteCoords
-            ? `https://www.google.com/maps/embed/v1/directions?key=${mapsApiKey}&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&mode=driving`
-            : hasPickupOnly
-                ? `https://www.google.com/maps/embed/v1/view?key=${mapsApiKey}&center=${fromLat},${fromLng}&zoom=14`
-                : null;
+    const previewOpts = useMemo(() => {
+        if (hasRouteCoords) {
+            return {
+                mode: 'directions',
+                originLat: fromLat,
+                originLng: fromLng,
+                destLat: toLat,
+                destLng: toLng,
+                w: 640,
+                h: 360,
+            };
+        }
+        if (hasPickupOnly) {
+            return {
+                mode: 'view',
+                lat: fromLat,
+                lng: fromLng,
+                zoom: 14,
+                w: 640,
+                h: 360,
+            };
+        }
+        return null;
+    }, [hasRouteCoords, hasPickupOnly, fromLat, fromLng, toLat, toLng]);
+
+    const mapSrc = previewOpts ? buildMapsPreviewSrc(previewOpts) : null;
+    const fallbackSrc = previewOpts ? buildKeylessMapsEmbedSrc(previewOpts) : null;
 
     return (
         <div className={styles.wrapper}>
             <div className={styles.mapCard}>
-                {hasCoords && mapSrc ? (
-                    <iframe
+                {hasCoords && mapSrc && !previewFailed ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
                         src={mapSrc}
+                        alt="Transfer route map"
+                        className={styles.mapFrame}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => setPreviewFailed(true)}
+                    />
+                ) : hasCoords && fallbackSrc ? (
+                    <iframe
+                        src={fallbackSrc}
                         title="Transfer route map"
                         className={styles.mapFrame}
                         loading="lazy"
@@ -44,9 +76,7 @@ export default function TransferRouteMap({ searchParams /* , transferCount = 0 *
                 ) : (
                     <div className={styles.emptyState}>
                         <FaMapLocationDot />
-                        <span>
-                            {mapsKeyLoading ? 'Loading map…' : 'Map preview unavailable'}
-                        </span>
+                        <span>Map preview unavailable</span>
                     </div>
                 )}
 

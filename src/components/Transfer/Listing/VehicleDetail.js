@@ -14,7 +14,10 @@ import { ConvertPrice } from '@/components/Currency/ConvertPrice';
 import { useCurrency } from '@/util/currency';
 import { formatTransferServiceValue } from '@/util/formatTransferServiceValue';
 import { isTransferProvider } from '@/util/transferProviders';
-import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
+import {
+    buildMapsPreviewSrc,
+    buildKeylessMapsEmbedSrc,
+} from '@/lib/maps-preview-url';
 import moment from 'moment';
 import { playfair, inter } from '@/lib/fonts';
 import styles from './VehicleDetail.module.css';
@@ -67,7 +70,6 @@ export default function VehicleDetail({
     searchParams,
 }) {
     const { currency, rates } = useCurrency();
-    const { mapsApiKey } = useGoogleMapsKey();
 
     // Match provider name OR code: custom || C00T0001T
     const isCustom =
@@ -85,6 +87,7 @@ export default function VehicleDetail({
 
     const [modalSize, setModalSize] = useState('680px');
     const [isMobile, setIsMobile] = useState(false);
+    const [mapPreviewFailed, setMapPreviewFailed] = useState(false);
 
     useEffect(() => {
         const updateSize = () => {
@@ -357,12 +360,29 @@ export default function VehicleDetail({
     const toLng = searchParams?.dropoffLongitude ?? searchParams?.toLng;
     const hasRouteCoords = Boolean(fromLat && fromLng && toLat && toLng);
     const hasPickupOnly = Boolean(fromLat && fromLng);
-    const mapSrc = mapsApiKey
-        ? (hasRouteCoords
-            ? `https://www.google.com/maps/embed/v1/directions?key=${mapsApiKey}&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&mode=driving`
-            : hasPickupOnly
-                ? `https://www.google.com/maps/embed/v1/view?key=${mapsApiKey}&center=${fromLat},${fromLng}&zoom=14`
-                : null)
+    const mapPreviewOpts = hasRouteCoords
+        ? {
+            mode: 'directions',
+            originLat: fromLat,
+            originLng: fromLng,
+            destLat: toLat,
+            destLng: toLng,
+            w: 640,
+            h: 320,
+        }
+        : hasPickupOnly
+            ? {
+                mode: 'view',
+                lat: fromLat,
+                lng: fromLng,
+                zoom: 14,
+                w: 640,
+                h: 320,
+            }
+            : null;
+    const mapSrc = mapPreviewOpts ? buildMapsPreviewSrc(mapPreviewOpts) : null;
+    const mapFallbackSrc = mapPreviewOpts
+        ? buildKeylessMapsEmbedSrc(mapPreviewOpts)
         : null;
 
     const bookLabel = isSelecting
@@ -605,14 +625,26 @@ export default function VehicleDetail({
                         {isMobile && mapSrc && (
                             <section className={styles.section}>
                                 <div className={styles.mapCard}>
-                                    <iframe
-                                        src={mapSrc}
-                                        title="Transfer route map"
-                                        className={styles.mapFrame}
-                                        loading="lazy"
-                                        allowFullScreen
-                                        referrerPolicy="no-referrer-when-downgrade"
-                                    />
+                                    {!mapPreviewFailed ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img
+                                            src={mapSrc}
+                                            alt="Transfer route map"
+                                            className={styles.mapFrame}
+                                            loading="lazy"
+                                            decoding="async"
+                                            onError={() => setMapPreviewFailed(true)}
+                                        />
+                                    ) : mapFallbackSrc ? (
+                                        <iframe
+                                            src={mapFallbackSrc}
+                                            title="Transfer route map"
+                                            className={styles.mapFrame}
+                                            loading="lazy"
+                                            allowFullScreen
+                                            referrerPolicy="no-referrer-when-downgrade"
+                                        />
+                                    ) : null}
                                 </div>
                             </section>
                         )}

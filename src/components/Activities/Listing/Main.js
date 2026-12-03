@@ -1,7 +1,6 @@
 'use client'
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { FaSearch, FaMapMarkerAlt, FaStar, FaCalendarAlt, FaCompass, FaCheck, FaUsers } from "react-icons/fa";
-import { useJsApiLoader } from "@react-google-maps/api";
 import { IoLocationSharp, IoTimeOutline } from "react-icons/io5";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,11 +16,6 @@ import PriceDisplay from "@/components/Currency/PriceDisplay";
 import { ConvertPrice } from "@/components/Currency/ConvertPrice";
 import { useCurrency } from "@/util/currency";
 import useGoogleMapsKey from "@/hooks/useGoogleMapsKey";
-import {
-  GOOGLE_MAPS_LIBRARIES,
-  GOOGLE_MAPS_SCRIPT_ID,
-  lockMapsApiKey,
-} from "@/lib/googleMapsLoader";
 import FilterSection from "./FilterSection";
 import styles from "./Activities.module.css";
 import ActivityLoader from "./ActivityLoader";
@@ -216,28 +210,9 @@ function SuggestionThumbnail({ label, photoUrl }) {
   );
 }
 
-function ActivitiesMapsGate({ apiKey, children }) {
-  const stableKey = lockMapsApiKey(apiKey);
-  const { isLoaded } = useJsApiLoader({
-    id: GOOGLE_MAPS_SCRIPT_ID,
-    googleMapsApiKey: stableKey,
-    libraries: GOOGLE_MAPS_LIBRARIES,
-  });
-  return children(isLoaded);
-}
-
 function Main() {
-  const { mapsApiKey } = useGoogleMapsKey();
-
-  if (!mapsApiKey) {
-    return <MainBody isGoogleLoaded={false} />;
-  }
-
-  return (
-    <ActivitiesMapsGate apiKey={mapsApiKey}>
-      {(isGoogleLoaded) => <MainBody isGoogleLoaded={isGoogleLoaded} />}
-    </ActivitiesMapsGate>
-  );
+  const { mapsReady, loading } = useGoogleMapsKey();
+  return <MainBody isGoogleLoaded={!loading && mapsReady} />;
 }
 
 function MainBody({ isGoogleLoaded }) {

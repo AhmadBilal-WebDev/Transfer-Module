@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import { createContext, useContext, useState, useMemo } from "react";
 const TransferListContext = createContext();
 import { ConvertPrice } from "@/components/Currency/ConvertPrice";
 import { useCurrency } from "@/util/currency";
 
-export function TransferListProvider({ children, transfers }) {
+export function TransferListProvider({ children, transfers, searchKey = "" }) {
     const [convertedTransfers, setConvertedTransfers] = useState([]);
     const [search, setSearch] = useState(null);
     const { currency, rates } = useCurrency();
@@ -33,8 +33,38 @@ export function TransferListProvider({ children, transfers }) {
     const [availableCategories, setAvailableCategories] = useState([]);
     const [availableTransmissions, setAvailableTransmissions] = useState([]);
 
+    // Track results identity so a new search clears filters (currency change does not)
+    const prevTransfersRef = useRef(null);
+    const prevSearchKeyRef = useRef(searchKey);
+    const priceBoundsRef = useRef({ min: 0, max: 0 });
+
+    const clearFiltersForNewSearch = useCallback((nextMin, nextMax) => {
+        setSearch(null);
+        setVehicleCategory([]);
+        setTransmissionType([]);
+        setPassengerCapacity([]);
+        setLuggageCapacity([]);
+        setSort("price-asc");
+        setPriceRange([nextMin, nextMax]);
+        setResetPrice((n) => n + 1);
+        setVisibleCount(itemsPerPage);
+    }, [itemsPerPage]);
+
+    // New modify-search / URL query → wipe filters even if transfers array is reused
+    useEffect(() => {
+        if (prevSearchKeyRef.current === searchKey) return;
+        prevSearchKeyRef.current = searchKey;
+        clearFiltersForNewSearch(
+            priceBoundsRef.current.min,
+            priceBoundsRef.current.max
+        );
+    }, [searchKey, clearFiltersForNewSearch]);
+
     // Convert transfers prices to selected currency
     useEffect(() => {
+        const isNewSearchResults = prevTransfersRef.current !== transfers;
+        prevTransfersRef.current = transfers;
+
         if (transfers && transfers.length > 0) {
             const transferListNew = transfers.map((item) => {
                 const { newcurrency, newprice } = ConvertPrice(
@@ -50,36 +80,43 @@ export function TransferListProvider({ children, transfers }) {
                 };
             });
 
-            // Set absolute bounds; only reset applied range when it was still
-            // at the previous full span (or unset). Preserve user selection.
             const prices = transferListNew.map((t) => t?.convertedPrice);
             const min = Math.min(...prices);
             const max = Math.max(...prices);
+            const prevBounds = priceBoundsRef.current;
+            priceBoundsRef.current = { min, max };
             setMinPrice(min);
             setMaxPrice(max);
-            setPriceRange((prev) => {
-                const prevIsUnset =
-                    !Array.isArray(prev) ||
-                    prev[1] <= 0 ||
-                    (prev[0] === 0 && prev[1] === 0);
-                const prevWasFullSpan =
-                    !prevIsUnset &&
-                    Math.abs(prev[0] - minPrice) < 0.001 &&
-                    Math.abs(prev[1] - maxPrice) < 0.001;
-                if (
-                    prevIsUnset ||
-                    prevWasFullSpan ||
-                    (minPrice === 0 && maxPrice === 0)
-                ) {
-                    return [min, max];
-                }
-                const low = Math.min(Math.max(prev[0], min), max);
-                const high = Math.min(Math.max(prev[1], min), max);
-                return [Math.min(low, high), Math.max(low, high)];
-            });
+
+            if (isNewSearchResults) {
+                // New search / new results → wipe active filters
+                clearFiltersForNewSearch(min, max);
+            } else {
+                // Currency-only update: keep filters, clamp price to new bounds
+                setPriceRange((prev) => {
+                    const prevIsUnset =
+                        !Array.isArray(prev) ||
+                        prev[1] <= 0 ||
+                        (prev[0] === 0 && prev[1] === 0);
+                    const prevWasFullSpan =
+                        !prevIsUnset &&
+                        Math.abs(prev[0] - prevBounds.min) < 0.001 &&
+                        Math.abs(prev[1] - prevBounds.max) < 0.001;
+                    if (
+                        prevIsUnset ||
+                        prevWasFullSpan ||
+                        (prevBounds.min === 0 && prevBounds.max === 0)
+                    ) {
+                        return [min, max];
+                    }
+                    const low = Math.min(Math.max(prev[0], min), max);
+                    const high = Math.min(Math.max(prev[1], min), max);
+                    return [Math.min(low, high), Math.max(low, high)];
+                });
+            }
 
             // Extract unique values for filters
-            const vehicleNames = [...new Set(transferListNew.map((t) => t.vehicle_details?.name))];
+            const nextVehicleNames = [...new Set(transferListNew.map((t) => t.vehicle_details?.name))];
             const categories = [...new Set(transferListNew.map((t) => t.vehiclecategory?.name))];
             const transmissions = [
                 ...new Set(
@@ -90,7 +127,7 @@ export function TransferListProvider({ children, transfers }) {
                 ),
             ];
 
-            setVehicleNames(vehicleNames);
+            setVehicleNames(nextVehicleNames);
             setAvailableCategories(categories);
             setAvailableTransmissions(transmissions);
             if (transmissions.length === 0) {
@@ -101,8 +138,12 @@ export function TransferListProvider({ children, transfers }) {
             setConvertedTransfers([]);
             setAvailableTransmissions([]);
             setTransmissionType([]);
+            priceBoundsRef.current = { min: 0, max: 0 };
+            if (isNewSearchResults) {
+                clearFiltersForNewSearch(0, 0);
+            }
         }
-    }, [transfers, rates, currency]);
+    }, [transfers, rates, currency, clearFiltersForNewSearch]);
 
     const resetFilters = () => {
         setSearch(null);
@@ -112,7 +153,7 @@ export function TransferListProvider({ children, transfers }) {
         setLuggageCapacity([]);
         setSort("price-asc");
         setPriceRange([minPrice, maxPrice]);
-        setResetPrice(resetPrice + 1);
+        setResetPrice((n) => n + 1);
         setVisibleCount(itemsPerPage);
     };
 

@@ -107,9 +107,12 @@ function TransferPageContent() {
         }
     };
 
+    const searchKey = searchParams.toString();
+
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
+            setTransfers([]);
             const result = await getTransfers(params);
             setTransfers(result);
             setLoading(false);
@@ -138,7 +141,7 @@ function TransferPageContent() {
 
             {loading ? <RoyalaneLoaderMark /> : (
                 <div className='container mb-5 transfer-listing-results'>
-                    <TransferListProvider transfers={transfers}>
+                    <TransferListProvider key={searchKey} transfers={transfers} searchKey={searchKey}>
                         <Index searchParams={params} totalRawTransfers={transfers.length} />
                     </TransferListProvider>
                 </div>

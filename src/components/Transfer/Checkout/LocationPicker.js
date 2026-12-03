@@ -30,7 +30,7 @@ export default function LocationPicker({
     hideLabel = false,
     showActions = true,
 }) {
-    const { mapsApiKey } = useGoogleMapsKey();
+    const { mapsReady } = useGoogleMapsKey();
     const [isLoadingGPS, setIsLoadingGPS] = useState(false);
     const [locationDetails, setLocationDetails] = useState({
         address: value || '',
@@ -289,10 +289,9 @@ export default function LocationPicker({
                     )}
 
                     <div className={styles.protocolInputWrap}>
-                        {mapsApiKey ? (
+                        {mapsReady ? (
                             <Autocomplete
                                 key={`loc-${name}-${restrictCity || 'any'}-${restrictLat || 0}-${restrictLng || 0}`}
-                                apiKey={mapsApiKey}
                                 placeholder={
                                     placeholder ||
                                     (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')
@@ -367,10 +366,9 @@ export default function LocationPicker({
 
             <div className={styles.row}>
                 <div className={styles.inputWrap}>
-                    {mapsApiKey ? (
+                    {mapsReady ? (
                         <Autocomplete
                             key={`loc-${name}-${restrictCity || 'any'}-${restrictLat || 0}-${restrictLng || 0}`}
-                            apiKey={mapsApiKey}
                             placeholder={
                                 placeholder ||
                                 (restrictCity ? `Search in ${restrictCity}…` : 'Enter location')

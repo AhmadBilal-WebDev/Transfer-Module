@@ -1,25 +1,19 @@
-import { getMapsApiKey } from "@/lib/get-maps-api-key";
-
-const responseHeaders = {
-  "Cache-Control": "no-store, private",
-};
-
+/**
+ * Intentionally disabled: plaintext Maps keys must not be sent to the browser.
+ * Use `/api/maps/js` (script bootstrap) and `/api/maps/preview` (static images)
+ * which attach the decrypted key only on the server.
+ */
 export async function GET() {
-  try {
-    const key = await getMapsApiKey();
-    return Response.json({ key }, { headers: responseHeaders });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unable to retrieve the Maps key";
-
-    const status =
-      message.includes("not configured") || message.includes("must decode")
-        ? 500
-        : 502;
-
-    return Response.json(
-      { error: message },
-      { status, headers: responseHeaders },
-    );
-  }
+  return Response.json(
+    {
+      error:
+        "Maps API keys are not exposed to the client. Use /api/maps/js or /api/maps/preview.",
+    },
+    {
+      status: 410,
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    },
+  );
 }

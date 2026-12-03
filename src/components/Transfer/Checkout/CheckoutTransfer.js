@@ -19,33 +19,12 @@ import LeadDetail from '@/components/LeadDetail/LeadDetail';
 import Autocomplete from "react-google-autocomplete";
 import LocationPicker from './LocationPicker';
 import LocationMapModal from './LocationMapModal';
-import { useJsApiLoader } from '@react-google-maps/api';
 import PriceDisplay from '@/components/Currency/PriceDisplay';
 import { formatTransferServiceValue } from '@/util/formatTransferServiceValue';
 import { isTransferProvider } from '@/util/transferProviders';
 import useGoogleMapsKey from '@/hooks/useGoogleMapsKey';
-import {
-    GOOGLE_MAPS_LIBRARIES,
-    GOOGLE_MAPS_SCRIPT_ID,
-    lockMapsApiKey,
-} from '@/lib/googleMapsLoader';
 import { playfair, inter } from '@/lib/fonts';
 import styles from "./CheckoutTransfer.module.css";
-
-/**
- * Mounts Google Maps loader only after a real API key is available.
- * Avoids: "Loader must not be called again with different options"
- * (empty key → decrypted key).
- */
-function MapsScriptGate({ apiKey, children }) {
-    const stableKey = lockMapsApiKey(apiKey);
-    const { isLoaded } = useJsApiLoader({
-        id: GOOGLE_MAPS_SCRIPT_ID,
-        googleMapsApiKey: stableKey,
-        libraries: GOOGLE_MAPS_LIBRARIES,
-    });
-    return children(isLoaded);
-}
 
 const splitPlace = (value) => {
     const text = String(value || '').trim();
@@ -59,7 +38,7 @@ const splitPlace = (value) => {
 };
 
 export default function CheckoutTransfer({ transferDetail, selectedExtras = [], onSelectedExtrasChange }) {
-    const { mapsApiKey } = useGoogleMapsKey();
+    const { mapsReady } = useGoogleMapsKey();
     const [errors, setErrors] = useState({});
     const router = useRouter();
     const { currency, rates } = useCurrency();
@@ -1356,9 +1335,8 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
                                     <label className={styles.leadLabel}>
                                         Address <span className={styles.required}>*</span>
                                     </label>
-                                    {mapsApiKey ? (
+                                    {mapsReady ? (
                                         <Autocomplete
-                                            apiKey={mapsApiKey}
                                             placeholder="House No. / Street "
                                             className={`${styles.leadInput} ${errors.address ? styles.inputError : ''}`}
                                             name="address"
@@ -1753,14 +1731,5 @@ export default function CheckoutTransfer({ transferDetail, selectedExtras = [], 
 
     );
 
-    // Wait for decrypted key before mounting useJsApiLoader (stable options only)
-    if (!mapsApiKey) {
-        return renderCheckout(false);
-    }
-
-    return (
-        <MapsScriptGate apiKey={mapsApiKey}>
-            {(isLoaded) => renderCheckout(isLoaded)}
-        </MapsScriptGate>
-    );
+    return renderCheckout(mapsReady);
 }

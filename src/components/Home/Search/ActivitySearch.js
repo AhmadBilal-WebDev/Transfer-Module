@@ -3,26 +3,10 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { DateInput } from "@mantine/dates";
 import { notifications } from "@mantine/notifications";
 import { useRouter } from "next/navigation";
-import { useJsApiLoader } from "@react-google-maps/api";
 import moment from "moment";
 import { FaCalendarAlt, FaSearch, FaMapMarkerAlt } from "react-icons/fa";
 import useGoogleMapsKey from "@/hooks/useGoogleMapsKey";
-import {
-  GOOGLE_MAPS_LIBRARIES,
-  GOOGLE_MAPS_SCRIPT_ID,
-  lockMapsApiKey,
-} from "@/lib/googleMapsLoader";
 import styles from "@/components/Activities/Listing/Activities.module.css";
-
-function ActivitySearchMapsGate({ apiKey, children }) {
-  const stableKey = lockMapsApiKey(apiKey);
-  const { isLoaded } = useJsApiLoader({
-    id: GOOGLE_MAPS_SCRIPT_ID,
-    googleMapsApiKey: stableKey,
-    libraries: GOOGLE_MAPS_LIBRARIES,
-  });
-  return children(isLoaded);
-}
 
 const slugifyCity = (name) =>
   name
@@ -60,17 +44,8 @@ function SuggestionThumbnail({ label, photoUrl }) {
 };
 
 export default function ActivitySearch() {
-  const { mapsApiKey } = useGoogleMapsKey();
-
-  if (!mapsApiKey) {
-    return <ActivitySearchBody isGoogleLoaded={false} />;
-  }
-
-  return (
-    <ActivitySearchMapsGate apiKey={mapsApiKey}>
-      {(isGoogleLoaded) => <ActivitySearchBody isGoogleLoaded={isGoogleLoaded} />}
-    </ActivitySearchMapsGate>
-  );
+  const { mapsReady, loading } = useGoogleMapsKey();
+  return <ActivitySearchBody isGoogleLoaded={!loading && mapsReady} />;
 }
 
 function ActivitySearchBody({ isGoogleLoaded }) {

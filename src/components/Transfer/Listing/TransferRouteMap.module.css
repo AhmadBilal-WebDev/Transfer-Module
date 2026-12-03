@@ -47,6 +47,8 @@
     width: 100%;
     border: 0;
     height: 220px;
+    object-fit: cover;
+    background: #eef2f6;
 }
 
 @media (min-width: 768px) {
