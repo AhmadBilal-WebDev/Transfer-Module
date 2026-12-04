@@ -120,13 +120,13 @@ export default function Form() {
       <header className={styles.header}>
         <div className={styles.headerCopy}>
           <h3 className={`${styles.title} ${styles.titleDesktop} ${playfair.className}`}>
-            Transfer Support &amp; Inquiry
+            Booking & support inquiry
           </h3>
           <p className={`${styles.subtitle} ${styles.subtitleDesktop}`}>
             Submit your itinerary or support inquiry below
           </p>
           <h3 className={`${styles.title} ${styles.titleMobile} ${playfair.className}`}>
-            Priority Transmission
+            Booking & support inquiry
           </h3>
           <p className={`${styles.subtitle} ${styles.subtitleMobile}`}>
             Secure private mobility relay
@@ -237,11 +237,11 @@ export default function Form() {
         </button>
 
         <p className={`${styles.note} ${styles.noteDesktop}`}>
-          All communications are encrypted and managed in line with Royalane Confidentiality Standards.
+          We'll only use your details to reply to your inquiry. See our Privacy Policy.
         </p>
         <p className={`${styles.note} ${styles.noteMobile}`}>
           <IoLockClosedOutline aria-hidden="true" />
-          End-to-end encrypted under UK Executive Discretion Standard
+          We'll only use your details to reply to your inquiry. See our Privacy Policy.
         </p>
       </form>
     </div>

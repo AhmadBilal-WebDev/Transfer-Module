@@ -6,24 +6,24 @@ import styles from './HowItWorks.module.css';
 const STEPS = [
   {
     num: '01',
-    title: 'Search Route',
-    text: 'Instant guaranteed quote with no surge multipliers applied.',
+    title: 'Search',
+    text: 'Enter your pickup, drop-off, date and time.',
     accent: true,
   },
   {
     num: '02',
-    title: 'Choose Vehicle',
-    text: 'Select between Executive, First Class Sedan, or Multi-Pax Vans.',
+    title: 'Compare',
+    text: 'See every available vehicle and its price side by side.',
   },
   {
     num: '03',
-    title: 'Enter Details',
-    text: 'Provide flight number for complimentary radar tracking.',
+    title: 'Confirm',
+    text: 'Add passenger details and complete your booking.',
   },
   {
     num: '04',
-    title: 'Enjoy Your Ride',
-    text: 'Meet your driver at arrivals and travel in comfort.',
+    title: 'Ride',
+    text: 'Meet your driver and enjoy the journey.',
   },
 ];
 
@@ -32,10 +32,10 @@ export default function HowItWorks() {
     <section className={`${styles.section} ${inter.className}`} aria-label="How Royalane works">
       <div className={styles.shell}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Simplicity &amp; transparency</p>
-          <h2 className={`${styles.title} ${playfair.className}`}>How Royalane Works</h2>
+          <p className={styles.eyebrow}>HOW IT WORKS</p>
+          <h2 className={`${styles.title} ${playfair.className}`}>Your booking, done in four steps</h2>
           <p className={styles.subtitle}>
-            Four intuitive steps to secure premier ground transportation worldwide.
+            Booking takes about a minute.
           </p>
         </header>
 

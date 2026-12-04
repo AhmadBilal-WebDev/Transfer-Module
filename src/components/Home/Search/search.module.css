@@ -54,7 +54,7 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  padding: clamp(100px, 12vh, 140px) clamp(16px, 3vw, 32px) 0;
+  padding: clamp(100px, 12vh, 140px) 0 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -63,8 +63,8 @@
 }
 
 .heroInner {
-  width: 100%;
-  max-width: 1120px;
+  width: min(1240px, calc(100% - 2rem));
+  max-width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -177,7 +177,7 @@
    =================================== */
 .searchStack {
   width: 100%;
-  max-width: 1120px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -217,7 +217,7 @@
   border-radius: 10px;
   padding: 10px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -811,7 +811,7 @@
   }
 
   .heroInner {
-    max-width: 1120px;
+    width: min(1240px, calc(100% - 2rem));
   }
 
   .heroIntro {
@@ -842,11 +842,11 @@
 
 @media (max-width: 1199px) {
   .heroContent {
-    padding: clamp(92px, 11vh, 128px) 20px 0;
+    padding: clamp(92px, 11vh, 128px) 0 0;
   }
 
   .heroInner {
-    max-width: 100%;
+    width: min(1240px, calc(100% - 2rem));
   }
 
   .heroIntro {
@@ -863,7 +863,7 @@
   }
 
   .heroContent {
-    padding: clamp(88px, 11vh, 120px) 16px 0;
+    padding: clamp(88px, 11vh, 120px) 0 0;
   }
 
   .heroIntro {
@@ -992,11 +992,12 @@
     height: auto;
     max-height: none;
     overflow: visible;
-    padding: 100px 14px 0;
+    padding: 100px 0 0;
     align-items: flex-end;
   }
 
   .heroInner {
+    width: min(1240px, calc(100% - 1.25rem));
     height: auto;
     max-height: none;
     overflow: visible;
@@ -1158,7 +1159,7 @@
   }
 
   .heroContent {
-    padding: 80px 12px 0;
+    padding: 80px 0 0;
   }
 
   .searchCard {
@@ -1182,7 +1183,7 @@
   }
 
   .heroContent {
-    padding: 76px 12px 0;
+    padding: 76px 0 0;
   }
 
   .heroBadge {

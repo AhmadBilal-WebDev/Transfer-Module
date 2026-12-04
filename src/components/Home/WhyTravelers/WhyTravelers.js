@@ -14,34 +14,34 @@ import styles from './WhyTravelers.module.css';
 
 const FEATURES = [
   {
-    title: 'Free Waiting Time',
-    text: '60 minutes included for all airport pickups; 15 complimentary minutes for city rides.',
-    icon: FiClock,
+    title: 'Free Cancellation',
+    text: 'Plans changed? Cancel up to 24 hours before pickup for a full refund.',
+    icon: FiRefreshCw,
     featured: true,
   },
   {
-    title: 'Secure Cashless Payment',
-    text: 'Seamless automated invoicing and corporate billing with zero hidden surcharges.',
+    title: 'Secure Payment',
+    text: 'Pay by card through a secure checkout, with a receipt for every trip.',
     icon: FiCreditCard,
   },
   {
-    title: 'Free Cancellation',
-    text: 'Full refund with no questions asked when cancelled up to 24 hours prior to pickup.',
-    icon: FiRefreshCw,
-  },
-  {
-    title: 'Rapid 60-Sec Booking',
-    text: 'Book directly on web or concierge desk without complex verification steps.',
+    title: 'All-Inclusive Pricing',
+    text: 'All taxes are included, so nothing is added at the end.',
     icon: FiZap,
   },
   {
-    title: 'Vetted Professional Drivers',
-    text: 'Licensed, fully insured, background-checked, English-speaking drivers.',
+    title: 'Easy Changes',
+    text: 'Need a different time or pickup point? Update your booking from My Bookings.',
+    icon: FiClock,
+  },
+  {
+    title: 'Licensed & Insured',
+    text: 'Every vehicle and driver is fully licensed and insured.',
     icon: FiShield,
   },
   {
-    title: '24/7 Dedicated Support',
-    text: 'Multilingual concierge desk ready on call, email, and WhatsApp around the clock.',
+    title: '24/7 Support',
+    text: 'Our team is on hand day and night by phone, email or WhatsApp.',
     icon: FiHeadphones,
   },
 ];
@@ -52,14 +52,13 @@ export default function WhyTravelers() {
       <div className={styles.shell}>
         <div className={styles.grid}>
           <div className={styles.lead}>
-            <p className={styles.eyebrow}>Uncompromising service</p>
+            <p className={styles.eyebrow}>BOOK WITH CONFIDENCE</p>
             <h2 className={`${styles.title} ${playfair.className}`}>
-              Why Travelers
-              <br />
-              Choose Royalane
+              Reasons to ride with Royalane
+
             </h2>
             <p className={styles.subtitle}>
-              Built around the needs of business travelers and international families.
+              Clear policies that protect your plans and your money.
             </p>
 
             <div className={styles.media}>

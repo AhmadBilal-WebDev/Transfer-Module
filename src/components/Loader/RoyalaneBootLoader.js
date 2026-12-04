@@ -13,12 +13,14 @@ export default function RoyalaneBootLoader() {
 
     useEffect(() => {
         const MIN_MS = 850
+        const MAX_MS = 3500
         const start = Date.now()
         let cancelled = false
         let finished = false
         let exitTimer
         let hideTimer
         let safetyTimer
+        let hardTimer
 
         const beginExit = () => {
             if (cancelled || finished) return
@@ -40,12 +42,16 @@ export default function RoyalaneBootLoader() {
             safetyTimer = setTimeout(beginExit, 2000)
         }
 
+        // Absolute failsafe — never leave the splash stuck over the app
+        hardTimer = setTimeout(beginExit, MAX_MS)
+
         return () => {
             cancelled = true
             window.removeEventListener('load', beginExit)
             clearTimeout(exitTimer)
             clearTimeout(hideTimer)
             clearTimeout(safetyTimer)
+            clearTimeout(hardTimer)
         }
     }, [])
 

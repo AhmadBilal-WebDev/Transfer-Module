@@ -2,11 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { FiCheck } from 'react-icons/fi';
 import { playfair, inter } from '@/lib/fonts';
 import styles from './DepartureCTA.module.css';
-
-const PERKS = ['Fixed price', 'Free cancellation', 'Meet & greet'];
+import { FaArrowRight } from 'react-icons/fa';
 
 export default function DepartureCTA() {
   const handleBook = () => {
@@ -23,7 +21,7 @@ export default function DepartureCTA() {
   };
 
   return (
-    <section className={`${styles.section} ${inter.className}`} aria-label="Ready for effortless departure">
+    <section className={`${styles.section} ${inter.className}`} aria-label="Ready when you are">
       <div className={styles.shell}>
         <div className={styles.banner}>
           <div className={styles.media}>
@@ -39,37 +37,26 @@ export default function DepartureCTA() {
           </div>
 
           <div className={styles.content}>
-            <p className={styles.badge}>Ready for effortless departure</p>
+            <p className={styles.badge}>READY WHEN YOU ARE</p>
 
             <h2 className={`${styles.title} ${playfair.className}`}>
-              Your next trip, <em className={styles.titleEm}>sorted</em>
-              <br />
-              in 1 minute.
+              Where are you heading next?{' '}
+              <em className={styles.titleEm}>We&apos;ll get you there.</em>
             </h2>
 
             <p className={styles.subtitle}>
-              Punctual, fixed-price private transfers at airports worldwide,
-              with a guaranteed meet-and-greet.
+              Enter your pickup and drop-off to see your price in seconds.
             </p>
 
             <div className={styles.actions}>
               <button type="button" className={styles.primaryBtn} onClick={handleBook}>
-                Book your transfer
-                <span aria-hidden="true"> →</span>
+                Get my price
+                <span aria-hidden="true">{" "}<FaArrowRight /></span>
               </button>
               <Link href="/contact-us" className={styles.secondaryBtn}>
-                Corporate Desk Inquiry
+                Corporate enquiry
               </Link>
             </div>
-
-            <ul className={styles.perks}>
-              {PERKS.map((perk) => (
-                <li key={perk} className={styles.perk}>
-                  <FiCheck className={styles.perkIcon} aria-hidden="true" />
-                  {perk}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

@@ -18,17 +18,14 @@ export default function AboutHero() {
               <span>About Us</span>
             </nav>
 
-            <p className={styles.eyebrow}>About Royalane</p>
+            {/* <p className={styles.eyebrow}>About Royalane</p> */}
 
             <h1 className={`${styles.title} ${playfair.className}`}>
-              Moving you with care, on
-              <br className={styles.titleBreak} />
-              time, every time.
+              We're Royalane. We move people with care.
             </h1>
 
             <p className={styles.lead}>
-              Reliable airport transfers and private chauffeur services for pilgrims, families,
-              and business travellers, with fixed prices and no surprises.
+              A private transfer company helping travellers, families and groups reach airports, hotels and events comfortably, on time and at an honest price.
             </p>
 
             <div className={styles.badges}>
@@ -64,8 +61,8 @@ export default function AboutHero() {
                   <HiOutlineBadgeCheck />
                 </span>
                 <div>
-                  <p className={styles.floatEyebrow}>Official Standard</p>
-                  <p className={styles.floatTitle}>Premier Chauffeur Service</p>
+                  <p className={styles.floatEyebrow}>AT ARRIVALS</p>
+                  <p className={styles.floatTitle}>Your driver, ready and waiting</p>
                 </div>
               </div>
 

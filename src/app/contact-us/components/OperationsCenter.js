@@ -17,18 +17,16 @@ export default function OperationsCenter() {
       <div className={styles.shell}>
         <header className={styles.header}>
           <div className={styles.headerLeft}>
-            <p className={styles.eyebrow}>UK Operations Center</p>
+            <p className={styles.eyebrow}> FIND US</p>
             <h2 id="operations-center-title" className={`${styles.title} ${playfair.className}`}>
-              Precision Chauffeur Dispatch
+              Visit our head office
             </h2>
             <p className={styles.leadMobile}>
-              Strategically stationed along the central UK transit axis for rapid response to BHX,
-              LHR, and Private FBO aprons.
+              Our operations team plans and tracks every journey from here, around the clock.
             </p>
           </div>
           <p className={styles.leadDesktop}>
-            Stratford Road Executive Headquarters manages real-time telemetry, chauffeur scheduling,
-            and tarmac coordination for Birmingham (BHX), London Heathrow (LHR), and private FBOs.
+            Our operations team plans and tracks every journey from here, around the clock.
           </p>
         </header>
 

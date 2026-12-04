@@ -9,27 +9,27 @@ import styles from './ClientInquiries.module.css';
 const FAQS = [
   {
     q: 'How far in advance can I book?',
-    a: 'Book any time on web or through our concierge desk. You receive an instant guaranteed quote with no surge multipliers, and booking takes about 60 seconds.',
+    a: 'You can book months in advance or right up until shortly before your pickup, subject to vehicle availability.',
   },
   {
-    q: 'What happens if my flight is delayed?',
-    a: 'Share your flight number and we track it live. If your landing moves, your pickup moves with it — no extra fee for monitored delays.',
+    q: 'What if my flight is delayed?',
+    a: 'We track your flight and adjust your pickup time at no extra cost.',
   },
   {
-    q: 'How do I cancel my booking?',
-    a: 'Cancel up to 24 hours before pickup for a full refund. You can cancel from your booking voucher or by contacting our concierge desk.',
+    q: 'How do I cancel or change my booking?',
+    a: 'Go to My Bookings. Cancellations made up to 24 hours before pickup are fully refunded.',
   },
   {
-    q: 'What payment methods are supported?',
-    a: 'We support major cards and secure cashless checkout. Corporate invoicing and automated billing are also available on request.',
+    q: 'Can I travel with a lot of luggage?',
+    a: 'Yes, each vehicle shows how many suitcases it fits, so choose one that suits your bags.',
   },
   {
-    q: 'How do I contact my driver?',
-    a: 'Driver details are shared before pickup. You can also reach our 24/7 concierge desk by phone, email, or WhatsApp for live coordination.',
+    q: 'How will I find my driver?',
+    a: "You'll receive your driver's name and number before pickup. At airports, they'll wait at arrivals with a name sign.",
   },
   {
-    q: 'How much waiting time is included free?',
-    a: 'Airport pickups include 60 minutes of free waiting. City rides include 15 complimentary minutes, so you are never rushed.',
+    q: 'Can I book a transfer for a group?',
+    a: 'Yes. Choose a van or larger vehicle, or book more than one vehicle for bigger groups.',
   },
 ];
 
@@ -45,13 +45,12 @@ export default function ClientInquiries() {
       <div className={styles.shell}>
         <div className={styles.grid}>
           <aside className={styles.lead}>
-            <p className={styles.eyebrow}>Client inquiries</p>
+            <p className={styles.eyebrow}>GOOD TO KNOW</p>
             <h2 className={`${styles.title} ${playfair.className}`}>
-              Questions, <em className={styles.titleEm}>answered.</em>
+              Got a question? <em className={styles.titleEm}>We&apos;ve got answers.</em>
             </h2>
             <p className={styles.subtitle}>
-              Everything you need to know about airport meet-
-              and-greets and reservation changes.
+              Quick answers on bookings, pickups, delays and changes.
             </p>
 
             <div className={styles.supportCard}>
@@ -59,10 +58,10 @@ export default function ClientInquiries() {
                 <FiHeadphones />
               </span>
               <h3 className={`${styles.supportTitle} ${playfair.className}`}>
-                Still have a question?
+                Still need help?
               </h3>
               <p className={styles.supportText}>
-                Our multilingual concierge desk is on call 24/7 by phone, email and WhatsApp.
+                Talk to a real person, any time.
               </p>
               <Link href="/contact-us" className={styles.supportBtn}>
                 Contact support

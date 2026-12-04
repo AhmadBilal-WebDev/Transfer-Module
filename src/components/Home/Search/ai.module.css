@@ -9,7 +9,7 @@
   --ai-blue-grad: linear-gradient(111.13deg, #3b86ff 0%, #1b54c2 100%);
 
   width: 100%;
-  max-width: 1120px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 18px 24px 14px;
   border-radius: 22px;

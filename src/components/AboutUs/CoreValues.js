@@ -7,36 +7,36 @@ const values = [
   {
     title: 'Reliability',
     desktopBody:
-      'We track your commercial or private flight and adjust chauffeur arrival times automatically if your flight is delayed or early.',
+      'We plan every pickup around your flight, not the other way round.',
     mobileBody:
-      'Punctuality is not merely our target—it is our contract. Flight radar synchronization ensures your private chauffeur is positioned before your wheels touch tarmac.',
+      'We plan every pickup around your flight, not the other way round.',
     link: 'Synchronized Flights',
     Icon: IoTimeOutline,
   },
   {
-    title: 'Transparent Pricing',
+    title: 'Honesty',
     desktopBody:
-      'The guaranteed quotation you review includes toll fees, terminal parking, airport access, and local taxes. Zero unexpected add-ons.',
+      'The price you see is the price you pay. We never add charges after you book.',
     mobileBody:
-      'The rate confirmed during reservation is the exact final fee. No sudden holiday surcharges, luggage upcharges, or hidden peak tolls—ever.',
+      'The price you see is the price you pay. We never add charges after you book',
     link: 'All-Inclusive Fares',
     Icon: HiOutlineDocumentText,
   },
   {
-    title: 'Safety First',
+    title: 'Safety',
     desktopBody:
-      'Vetted, licensed professionals with extensive background assessments, paired with impeccably serviced, pristine premium vehicles.',
+      'Licensed, background-checked drivers and regularly serviced vehicles.',
     mobileBody:
-      'Rigorous vetting, background checks, defensive driving certifications, and sanitized executive-grade motor fleets maintained to exacting standards.',
+      'Licensed, background-checked drivers and regularly serviced vehicles.',
     link: 'Inspected Fleets',
     Icon: IoShieldCheckmarkOutline,
   },
   {
-    title: 'Care for Everyone',
+    title: 'Care',
     desktopBody:
-      'Child safety seats, wheelchair assistance, pushchair space, and walking frame luggage setups—every family journey matters.',
+      'Child seats, wheelchair help and extra luggage space. Just ask when you book.',
     mobileBody:
-      'Attentive support tailored for every family member. We seamlessly accommodate foldable wheelchairs, strollers, child safety seats, and mobility walking frames.',
+      'Child seats, wheelchair help and extra luggage space. Just ask when you book.',
     link: 'Special Requests',
     Icon: IoAccessibilityOutline,
   },
@@ -47,13 +47,12 @@ export default function CoreValues() {
     <section className={`${styles.section} ${inter.className}`} aria-labelledby="core-values-title">
       <div className={styles.shell}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Our Core Values</p>
+          <p className={styles.eyebrow}>Our Values</p>
           <h2 id="core-values-title" className={`${styles.title} ${playfair.className}`}>
-            Built on transparency, safety, and uncompromising care.
+            What we stand for
           </h2>
           <p className={styles.lead}>
-            Every policy, chauffeur onboarding review, and fleet inspection is designed around total
-            client peace of mind.
+            Four values guide every ride we arrange.
           </p>
         </header>
 

@@ -138,13 +138,13 @@ function ShuttleCard({ transfer, onViewDetail }) {
         )}
         <span className={styles.capacityItem}>
           <PiCalendarBlank aria-hidden="true" />
-          Daily 24/7 Available
+          Available 24/7
         </span>
       </div>
 
       <div className={styles.cardFooter}>
         <div className={styles.fareBlock}>
-          <p className={styles.fareLabel}>Total Fare</p>
+          <p className={styles.fareLabel}>Total fare</p>
           <p className={styles.fareValue}>
             <PriceDisplay price={transfer.fare} currency={transfer.currency} />
           </p>
@@ -156,7 +156,7 @@ function ShuttleCard({ transfer, onViewDetail }) {
           className={styles.detailBtn}
           onClick={() => onViewDetail(transfer)}
         >
-          View Detail
+          View Details
         </button>
       </div>
     </article>
@@ -262,17 +262,15 @@ export default function PrivateTransfer() {
       <div className={styles.shell}>
         <header className={styles.header}>
           <div className={styles.lead}>
-            <p className={styles.eyebrow}>Pre-arranged shuttles</p>
+            <p className={styles.eyebrow}>AIRPORT & HOTEL FARES</p>
             <h2 className={`${styles.title} ${playfair.className}`}>
-              Featured transfers &amp; private
-              <br />
-              shuttles
+              Know your fare before <br /> you land
             </h2>
           </div>
 
           <div className={styles.headerRight}>
             <p className={styles.subtitle}>
-              Fixed fares, set baggage allowances and verified hotel pickup points.
+              Exact prices for our most popular airport and hotel transfers.
             </p>
 
             {showControls && (

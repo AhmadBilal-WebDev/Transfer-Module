@@ -6,42 +6,42 @@ import styles from './BookingFlow.module.css';
 const steps = [
   {
     num: '01',
-    title: 'Search your route',
+    title: 'Licence check',
     desktopBody:
-      'Enter your arrival or departure airport, hotel destination, date, and preferred pickup timing.',
+      "Every driver holds a valid professional driving licence.",
     mobileBody:
-      'Enter your pickup airport or station, destination hotel, and arrival time.',
-    footer: 'Origin & Destination',
+      "Every driver holds a valid professional driving licence.",
+    footer: 'VERIFIED LICENCE',
     Icon: IoLocationOutline,
   },
   {
     num: '02',
-    title: 'Choose your vehicle',
+    title: 'Background check',
     desktopBody:
-      'Select an Executive Sedan, Premier First Class, luxury family SUV, or spacious executive van.',
+      "We check each driver's history before they join the team.",
     mobileBody:
-      'Select from first-class sedans, Mercedes V-Class executive MPVs, or luxury family vans.',
-    footer: 'Tailored Vehicle Classes',
+      "We check each driver's history before they join the team.",
+    footer: 'SAFETY FIRST',
     Icon: IoCarOutline,
   },
   {
     num: '03',
-    title: 'Enter your details',
+    title: 'Local knowledge',
     desktopBody:
-      'Provide your flight number, guest count, and any custom luggage or accessibility requirements.',
+      "Drivers know the airports, hotels and routes in their city.",
     mobileBody:
-      'Provide flight credentials for auto-tracking, passenger headcounts, and special baggage requirements.',
-    footer: 'Flight Sync & Name Sign',
+      "Drivers know the airports, hotels and routes in their city.",
+    footer: 'KNOWS THE ROADS',
     Icon: MdFlight,
   },
   {
     num: '04',
-    title: 'Enjoy your ride',
+    title: 'Ongoing review',
     desktopBody:
-      'Meet your chauffeur in arrivals holding a personalized tablet, receive luggage assistance, and unwind.',
+      "We review every driver's performance regularly, not just once.",
     mobileBody:
-      'Meet your greeter in the terminal arrival hall, step into air-conditioned comfort, and relax.',
-    footer: 'Relaxed Arrival',
+      "We review every driver's performance regularly, not just once.",
+    footer: 'ALWAYS IMPROVING',
     Icon: IoHappyOutline,
   },
 ];
@@ -51,13 +51,12 @@ export default function BookingFlow() {
     <section className={`${styles.section} ${inter.className}`} aria-labelledby="booking-flow-title">
       <div className={styles.shell}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Simple Booking Flow</p>
+          <p className={styles.eyebrow}>Our Drivers</p>
           <h2 id="booking-flow-title" className={`${styles.title} ${playfair.className}`}>
-            Effortless travel in four simple steps.
+            Every driver, carefully chosen
           </h2>
           <p className={styles.lead}>
-            Book your private airport transfer in less than two minutes with complete itinerary
-            confidence.
+            Here's what every Royalane driver goes through before their first ride.
           </p>
         </header>
 

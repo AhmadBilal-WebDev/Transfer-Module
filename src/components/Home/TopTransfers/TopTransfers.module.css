@@ -64,7 +64,7 @@
 }
 
 .subtitle {
-  margin: 0;
+  margin: 12px 0 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -432,10 +432,10 @@
   }
 
   .headerRight {
-    align-items: flex-start;
-    max-width: 100%;
-    flex: none;
     width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
+    align-items: flex-start;
   }
 
   .controls {
@@ -443,14 +443,16 @@
   }
 
   .title {
-    font-size: 34px;
-    line-height: 40px;
+    font-size: clamp(28px, 5.5vw, 34px);
+    line-height: 1.18;
     letter-spacing: -0.34px;
   }
 
   .subtitle {
+    margin-top: 10px;
+    max-width: 36ch;
     font-size: 15px;
-    line-height: 24px;
+    line-height: 1.5;
   }
 }
 
@@ -465,21 +467,32 @@
     width: min(1240px, calc(100% - 1.25rem));
   }
 
+  .header {
+    margin-bottom: 1.35rem;
+  }
+
   .eyebrow {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 11px;
     letter-spacing: 1.6px;
   }
 
   .title {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: clamp(24px, 7vw, 28px);
+    line-height: 1.2;
     letter-spacing: -0.28px;
   }
 
   .subtitle {
-    font-size: 14px;
-    line-height: 22px;
+    margin-top: 8px;
+    max-width: none;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .navBtn {
+    width: 36px;
+    height: 36px;
   }
 
   .cardBody {

@@ -6,15 +6,15 @@ import styles from './WhoWeAre.module.css';
 
 const features = [
   {
-    label: 'Flight Tracking Included',
+    label: 'Professional drivers',
     Icon: MdFlight,
   },
   {
-    label: 'Professional Greeters',
+    label: 'Fixed, upfront prices',
     Icon: MdVerifiedUser,
   },
   {
-    label: 'Zero Surge Pricing',
+    label: 'Every type of transfer',
     Icon: IoLockClosedOutline,
   },
 ];
@@ -25,25 +25,20 @@ export default function WhoWeAre() {
       <div className={styles.shell}>
         <div className={styles.grid}>
           <div className={styles.copyCol}>
-            <p className={styles.eyebrow}>Who We Are</p>
+            <p className={styles.eyebrow}>Our Story</p>
 
             <h2 id="who-we-are-title" className={`${styles.title} ${playfair.className}`}>
-              Getting from the airport to your hotel should be the easiest part of the journey.
+              From one simple idea to thousands of journeys
             </h2>
 
             <div className={styles.copy}>
               <p>
-                Royalane started with a simple idea: your journey should feel calm from the moment
-                you land. Whether you are arriving in Jeddah for Umrah, flying into London Heathrow
-                for corporate summits, or travelling with your family, an elite chauffeur is already
-                waiting for you at a fixed price established before you board.
+                Royalane was built on a simple promise: no traveller should ever be left waiting. We started because we saw too many journeys fall apart at the final step, with long taxi queues, unclear fares and drivers who never turned up.
               </p>
               <p>
-                We partner exclusively with licensed local chauffeurs who know every terminal shortcut,
-                every hotel entrance, and every traffic pattern. From executive saloons to spacious
-                SUVs and passenger vans — every ride is confirmed, tracked, and delivered with quiet
-                confidence.
+                So we built a better way to travel. Today our professional drivers handle airport pickups, hotel transfers, city rides, group travel and event transport for thousands of travellers every year, each with a fixed price agreed before the journey begins.
               </p>
+              <p>Thousands of journeys later, that same promise still drives everything we do.</p>
             </div>
 
             <ul className={styles.features}>

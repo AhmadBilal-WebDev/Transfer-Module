@@ -83,9 +83,12 @@ const transferDateTimeProps = {
     },
     timePickerProps: {
         format: '12h',
+        withDropdown: true,
+        popoverProps: { withinPortal: false },
         styles: {
             field: { fontSize: 16 },
             fieldsRoot: { fontSize: 16 },
+            input: { fontSize: 16 },
         },
     },
 };

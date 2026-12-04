@@ -16,121 +16,139 @@ const faqGroups = [
         id: 'b1',
         question: 'How do I book a transfer?',
         answer:
-          'Search your route, choose a vehicle class, enter passenger and flight details, then confirm payment. You will receive an instant booking confirmation by email.',
+          'Enter your pickup and drop-off points, date and time, choose a vehicle, add passenger details and pay securely. Your confirmation arrives by email straight away.',
       },
       {
         id: 'b2',
-        question: 'How far in advance should I book?',
+        question: 'Which types of transfers do you offer?',
         answer:
-          'We recommend booking as soon as your flight is confirmed. Same-day bookings are often available, but advance booking secures preferred vehicles and fixed rates.',
+          'Airport, hotel, city and intercity transfers, plus hourly hire, group travel and event transfers.',
       },
       {
         id: 'b3',
-        question: 'Can I book for someone else?',
+        question: 'How far in advance should I book?',
         answer:
-          'Yes. Enter the traveller details during checkout and include the correct flight number so our dispatch team can sync pickup timing.',
+          'We recommend booking at least 24 hours ahead. Short-notice bookings are possible, subject to availability.',
       },
       {
         id: 'b4',
-        question: 'What is the difference between private and shared?',
+        question: 'Can I book for someone else?',
         answer:
-          'Private transfers are exclusive to your party. Shared options may combine passengers on the same route at a lower fare while still using professional chauffeurs.',
+          "Yes. Just enter the passenger's name and mobile number so the driver can reach them directly.",
+      },
+      {
+        id: 'b5',
+        question: 'Which vehicles can I choose from?',
+        answer:
+          'Choose from saloons, executive cars, MPVs and minibuses. Each option shows how many passengers and bags it fits.',
       },
     ],
   },
   {
     id: 'pricing',
-    label: 'Pricing & payment',
+    label: 'Pricing & Payment',
     items: [
       {
         id: 'p1',
-        question: 'Is the price final?',
+        question: 'Is the price I see the final price?',
         answer:
-          'Yes. The quoted fare is fixed and includes applicable taxes and standard airport access charges, with no surge pricing after confirmation.',
+          'Yes. Taxes, tolls and standard waiting time are included. Extras are added only if you request them.',
       },
       {
         id: 'p2',
-        question: 'Which payment methods do you accept?',
+        question: 'Is the price per person or per vehicle?',
         answer:
-          'We accept major debit and credit cards through secure checkout, with an immediate receipt after successful payment.',
+          'Per vehicle, so the price stays the same however many passengers travel.',
       },
       {
         id: 'p3',
+        question: 'Which payment methods do you accept?',
+        answer:
+          'All major debit and credit cards, Apple Pay and Google Pay.',
+      },
+      {
+        id: 'p4',
         question: 'Is my payment secure?',
         answer:
-          'Payments are processed through encrypted checkout providers. Card details are never stored on Royalane servers.',
+          'Yes. Payments are encrypted and processed securely, and we never store your full card details.',
       },
     ],
   },
   {
     id: 'changes',
-    label: 'Changes & cancellations',
+    label: 'Changes & Cancellations',
     items: [
       {
         id: 'c1',
         question: 'Can I cancel my booking?',
         answer:
-          'Yes. Complimentary cancellation may apply up to 24 hours before pickup, depending on the transfer policy shown at checkout.',
+          'Yes. Cancel free of charge up to 24 hours before pickup. Cancellations within 24 hours are non-refundable.',
       },
       {
         id: 'c2',
         question: 'Can I change my booking?',
         answer:
-          'Most bookings can be amended for pickup time, flight number, or passenger details. Contact support with your booking reference for assistance.',
+          'Yes. Update your date, time or pickup point up to 24 hours before travel, subject to availability. Any price difference is shown before you confirm.',
       },
       {
         id: 'c3',
         question: 'How do refunds work?',
         answer:
-          'Eligible refunds are returned to the original payment method after cancellation is confirmed by our support team.',
+          'Refunds go back to your original payment method within 5–7 working days.',
       },
     ],
   },
   {
     id: 'pickup',
-    label: 'Pickup & travel',
+    label: 'Pickup & Travel',
     items: [
       {
         id: 'u1',
         question: 'Where will my driver meet me?',
         answer:
-          'For airport arrivals, your chauffeur meets you in the arrivals hall with a name sign. Exact meeting instructions are included in your confirmation.',
+          'At airports, your driver waits in the arrivals hall with a name board. For all other pickups, they arrive at the address you entered.',
       },
       {
         id: 'u2',
         question: 'What if my flight is delayed?',
         answer:
-          'We monitor flight status automatically. Pickup timing adjusts with your arrival so you are not charged for standard flight delays.',
+          'We track your flight and adjust your pickup time automatically, at no extra cost.',
       },
       {
         id: 'u3',
         question: 'How long will the driver wait?',
         answer:
-          'Complimentary waiting time is typically included for airport pickups. Exact wait buffers are shown on your booking details.',
+          'Up to 60 minutes free after landing at airports, and 15 minutes for other pickups. Waiting charges may apply after that.',
       },
       {
         id: 'u4',
         question: 'How do I contact my driver?',
         answer:
-          'Driver contact details and tracking links are shared before pickup via SMS and email so you can coordinate directly if needed.',
+          "Your driver's name, phone number and vehicle details are sent to you by email and SMS before pickup.",
+      },
+      {
+        id: 'u5',
+        question: 'Are your drivers licensed and vetted?',
+        answer:
+          'Yes. Every driver is fully licensed, background-checked and trained to our service standards.',
       },
     ],
   },
   {
     id: 'luggage',
-    label: 'Luggage & extras',
+    label: 'Luggage & Extras',
     items: [
       {
         id: 'l1',
         question: 'How much luggage can I bring?',
         answer:
-          'Luggage capacity depends on the selected vehicle. Capacity details are shown on each vehicle card before you continue to checkout.',
+          'Each vehicle shows its luggage space when you book. As a guide, allow one large suitcase and one carry-on per passenger, and choose a larger vehicle if you need more room.',
       },
       {
         id: 'l2',
-        question: 'Can I request extras?',
+        question: 'Can I request a child seat or other extras?',
         answer:
-          'Yes. Child seats, extra luggage space, and other add-ons can be requested during booking or by contacting our concierge team.',
+          'Yes. Add child seats, booster seats or other extras during booking. Any cost is shown before you pay.',
       },
     ],
   },
@@ -264,6 +282,32 @@ export default function FaqsList() {
 
               {visibleGroups.length === 0 ? (
                 <div className={styles.empty}>No questions matched your search.</div>
+              ) : activeCategory === 'all' ? (
+                <section className={styles.group} aria-labelledby="faq-all">
+                  <h2 id="faq-all" className={`${styles.groupTitle} ${playfair.className}`}>
+                    <span className={styles.groupDot} aria-hidden="true" />
+                    All Questions
+                  </h2>
+                  <Accordion
+                    multiple
+                    variant="separated"
+                    className={styles.accordion}
+                    chevron={
+                      <span className={styles.plusIcon} aria-hidden="true">
+                        <IoAdd />
+                      </span>
+                    }
+                  >
+                    {visibleGroups.flatMap((group) =>
+                      group.items.map((item) => (
+                        <Accordion.Item key={item.id} value={item.id}>
+                          <Accordion.Control>{item.question}</Accordion.Control>
+                          <Accordion.Panel>{item.answer}</Accordion.Panel>
+                        </Accordion.Item>
+                      )),
+                    )}
+                  </Accordion>
+                </section>
               ) : (
                 visibleGroups.map((group) => (
                   <section key={group.id} className={styles.group} aria-labelledby={`faq-${group.id}`}>
@@ -304,8 +348,7 @@ export default function FaqsList() {
           <div className={styles.cta}>
             <h2 className={`${styles.ctaTitle} ${playfair.className}`}>Didn&apos;t find your answer?</h2>
             <p className={styles.ctaText}>
-              Our dedicated concierge desk is online 24 hours a day to assist with any bespoke
-              itinerary, flight adjustments, or vehicle requests.
+              Reach our team at any hour for help with bookings, changes or anything about your transfer.
             </p>
             <div className={styles.ctaActions}>
               <Link href="/contact-us" className={styles.ctaPrimary}>

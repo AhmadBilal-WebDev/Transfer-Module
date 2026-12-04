@@ -8,25 +8,25 @@ import styles from './TransferServices.module.css';
 const SERVICES = [
   {
     key: 'airport',
-    badge: 'Most popular',
+    badge: 'MOST BOOKED',
     title: 'Airport Transfers',
-    text: 'Flight tracking, meet & greet and 60 minutes of free waiting. Door to door, from arrivals to your hotel or home.',
+    text: "Arriving or departing, we'll get you between the airport and your hotel, home or office.",
     image: '/updatedImages/everJornary.png',
     variant: 'hero',
   },
   {
     key: 'city',
-    badge: 'In town',
-    title: 'City Rides',
-    text: 'Point-to-point rides for meetings, shopping and dinners. Private, unrushed and always on time.',
+    badge: 'CITY & INTERCITY',
+    title: 'City & Intercity Rides',
+    text: 'Quick trips across town or private journeys between cities.',
     image: '/updatedImages/cityRide.png',
     variant: 'image',
   },
   {
     key: 'hotel',
-    badge: 'Hotel Pick & Drop',
-    title: 'Hotel Chauffeur',
-    text: 'A dedicated private driver and vehicle for as long as you need it. Multi-stop itineraries are welcome.',
+    badge: 'HOTEL',
+    title: 'Hotel Transfers & Chauffeur',
+    text: 'Rides between hotels and any destination, or a driver by the hour.',
     variant: 'gradient',
   },
 ];
@@ -49,13 +49,12 @@ export default function TransferServices() {
     <section className={`${styles.section} ${inter.className}`} aria-label="Our transfer services">
       <div className={styles.shell}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Our transfer services</p>
+          <p className={styles.eyebrow}>OUR TRANSFERS</p>
           <h2 className={`${styles.title} ${playfair.className}`}>
-            A transfer for every journey
+            A transfer for every part of your trip
           </h2>
           <p className={styles.subtitle}>
-            Every booking is matched to your schedule, with live flight tracking and vetted,
-            professional drivers.
+            Pick the transfer that matches your plans.
           </p>
         </header>
 

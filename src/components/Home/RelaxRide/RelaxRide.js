@@ -21,16 +21,16 @@ export default function RelaxRide() {
 
       <div className={styles.shell}>
         <h2 className={`${styles.title} ${playfair.className}`}>
-          <span className={styles.titleMain}>Step in. Relax.</span>{' '}
-          <em className={styles.titleEm}>Enjoy the ride.</em>
+          <span className={styles.titleMain}>Sit back and relax. The ride is all yours.</span>{' '}
+          {/* <em className={styles.titleEm}>Enjoy the ride.</em> */}
         </h2>
 
         <div className={styles.card}>
           <h3 className={`${styles.cardTitle} ${playfair.className}`}>
-            Your journey, our priority.
+            Your private space on the road
           </h3>
           <p className={styles.cardText}>
-            Experience comfortable, reliable and hassle-free transfers with professional drivers and premium vehicles.
+            Stretch out after a long flight, take a quiet call or simply enjoy the view.
           </p>
         </div>
       </div>

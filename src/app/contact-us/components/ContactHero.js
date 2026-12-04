@@ -30,20 +30,18 @@ export default function ContactHero() {
               <span>Contact Us</span>
             </nav>
 
-            <p className={styles.eyebrow}>Contact Royalane</p>
+            {/* <p className={styles.eyebrow}>Contact Royalane</p> */}
 
             <h1 className={`${styles.title} ${playfair.className}`}>
-              We are here to help.
+              We're here to help, day or night.
             </h1>
 
             <p className={styles.leadDesktop}>
-              Questions about a booking, a route, or a bespoke chauffeur assignment? Our dedicated
-              dispatch and hospitality team replies quickly, 24/7.
+              Questions about a booking, a route or a special request? Our team is ready to help, 24 hours a day.
             </p>
 
             <p className={styles.leadMobile}>
-              Questions about a booking, a route, or a bespoke flight-synchronized transfer? Our elite
-              chauffeur dispatch team replies with utmost precision, 24/7.
+              Questions about a booking, a route or a special request? Our team is ready to help, 24 hours a day.
             </p>
 
             <div className={styles.liveBadge}>
@@ -70,10 +68,10 @@ export default function ContactHero() {
                   <HiOutlineBadgeCheck />
                 </span>
                 <div className={styles.licenceCopy}>
-                  <p className={styles.licenceEyebrow}>Licenced Operators</p>
-                  <p className={styles.licenceTitle}>TFL &amp; Saudi Transport Authority</p>
+                  <p className={styles.licenceEyebrow}>ALWAYS AVAILABLE </p>
+                  <p className={styles.licenceTitle}>Real people, ready to help</p>
                 </div>
-                <span className={styles.licencePill}>UK &amp; KSA</span>
+                <span className={styles.licencePill}>24/7</span>
               </div>
             </div>
           </div>

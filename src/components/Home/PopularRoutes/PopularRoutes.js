@@ -124,6 +124,7 @@ function RouteCard({ transfer, onOpen }) {
           <p className={styles.priceValue}>
             <PriceDisplay price={transfer.fare} currency={transfer.currency} />
           </p>
+          <p className={styles.priceNote}>VAT and taxes included</p>
         </div>
 
         <span className={styles.arrowBtn} aria-hidden="true">
@@ -237,10 +238,13 @@ export default function PopularRoutes() {
       <div className={styles.shell}>
         <header className={styles.header}>
           <div className={styles.lead}>
-            <p className={styles.eyebrow}>Global Connectivity</p>
+            <p className={styles.eyebrow}>CITY TO CITY</p>
             <h2 className={`${styles.title} ${playfair.className}`}>
-              Popular Routes &amp; Destinations
+              Travelling between cities? Start here.
             </h2>
+            <p className={styles.subtitle}>
+              Private, door-to-door rides on our most booked intercity routes.
+            </p>
           </div>
 
           {showControls && (

@@ -21,13 +21,12 @@ export default function HeroIntro() {
       </p>
 
       <h1 className={`${styles.heroTitle} ${playfair.className}`}>
-        <span className={styles.heroTitleLine}>Airport transfers,</span>
-        <em className={styles.heroTitleEm}>done right.</em>
+        <span className={styles.heroTitleLine}>From airport pickups <br /> to city journeys, every<span className={styles.heroTitleEm}> transfer covered.</span></span>
+
       </h1>
 
       <p className={styles.heroSubtitle}>
-        Private, fixed-price rides from arrivals to your door, with live
-        flight tracking, free waiting time and 24/7 dispatch.
+        Private transfers for solo travellers, families and groups, with professional drivers and instant confirmation.
       </p>
     </div>
   )

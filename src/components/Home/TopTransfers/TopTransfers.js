@@ -133,7 +133,7 @@ function TransferCard({ transfer, onViewDetail, pickupLocation, dropoffLocation 
           onClick={() => onViewDetail(transfer)}
           className={styles.bookBtn}
         >
-          Book vehicle
+          Select vehicle
         </button>
       </div>
     </article>
@@ -241,7 +241,8 @@ export default function TopTransfers() {
   const showControls = !isLoading && transfers.length > 1 && (canScrollPrev || canScrollNext);
 
   return (
-    <section className={`${styles.section} ${inter.className}`} aria-label="Vehicles for every transfer">
+    <section className={`${styles.section} ${inter.className}`} aria-label="Find the right vehicle for your group">
+
       <div className={styles.shell}>
         <header className={styles.header}>
           <div className={styles.lead}>
@@ -249,15 +250,12 @@ export default function TopTransfers() {
             <h2 className={`${styles.title} ${playfair.className}`}>
               Vehicles for every transfer
             </h2>
+            <p className={styles.subtitle}>
+              Compare seats, luggage space and starting fares at a glance.
+            </p>
           </div>
 
           <div className={styles.headerRight}>
-            {/* <p className={styles.subtitle}>
-              Late-model German-engineered vehicles, maintained
-              to factory standards and stocked with onboard
-              refreshments.
-            </p> */}
-
             {showControls && (
               <div className={styles.controls}>
                 <button

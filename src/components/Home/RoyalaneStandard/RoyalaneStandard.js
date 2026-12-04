@@ -1,30 +1,30 @@
 'use client';
 
-import { FiGlobe, FiShield } from 'react-icons/fi';
-import { MdOutlineDirectionsCar } from 'react-icons/md';
+import { MdOutlineChildCare, MdOutlineLuggage } from 'react-icons/md';
+import { HiOutlineSparkles } from 'react-icons/hi2';
 import { playfair, inter } from '@/lib/fonts';
 import styles from './RoyalaneStandard.module.css';
 
 const CARDS = [
   {
-    key: 'worldwide',
-    title: 'Available worldwide',
-    text: 'Experienced local drivers wherever you land.',
-    icon: FiGlobe,
+    key: 'luggage',
+    title: 'Help With Luggage',
+    text: 'Your driver loads and unloads your bags for you.',
+    icon: MdOutlineLuggage,
     featured: false,
   },
   {
-    key: 'vehicles',
-    title: 'High-end vehicles',
-    text: 'Only the best recent models.',
-    icon: MdOutlineDirectionsCar,
+    key: 'child-seats',
+    title: 'Child Seats on Request',
+    text: 'Travelling with little ones? Add a child seat when you book.',
+    icon: MdOutlineChildCare,
     featured: true,
   },
   {
-    key: 'safe',
-    title: 'Safe travels',
-    text: 'Trained professionals and reliable pickups.',
-    icon: FiShield,
+    key: 'clean-cabins',
+    title: 'Clean, Quiet Cabins',
+    text: 'Every car is cleaned before each ride.',
+    icon: HiOutlineSparkles,
     featured: false,
   },
 ];
@@ -34,9 +34,9 @@ export default function RoyalaneStandard() {
     <section className={`${styles.section} ${inter.className}`} aria-label="The Royalane standard">
       <div className={styles.shell}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>The Royalane standard</p>
-          <h2 className={`${styles.title} ${playfair.className}`}>Expect excellence.</h2>
-          <p className={styles.subtitle}>Leave the car refreshed and ready for what&apos;s next.</p>
+          <p className={styles.eyebrow}>THE EXTRAS</p>
+          <h2 className={`${styles.title} ${playfair.className}`}>Small touches that make a big difference</h2>
+          <p className={styles.subtitle}>The details we take care of, so you don't have to.</p>
         </header>
 
         <div className={styles.cards}>

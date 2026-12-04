@@ -7,22 +7,22 @@ import styles from './FrequentInquiries.module.css';
 const inquiries = [
   {
     title: 'How do I cancel my booking?',
-    desktopSub: 'Complimentary up to 24h prior',
-    mobileSub: 'Full refund up to 12h prior to arrival.',
+    desktopSub: 'Free cancellation up to 24 hours before pickup',
+    mobileSub: 'Free cancellation up to 24 hours before pickup',
     href: '/faqs',
     Icon: IoCalendarClearOutline,
   },
   {
     title: 'How do I contact my driver?',
-    desktopSub: 'Automated SMS & direct link',
-    mobileSub: 'Direct SMS & encrypted call link sent 2h prior.',
+    desktopSub: "Your driver's details are sent before pickup",
+    mobileSub: "Your driver's details are sent before pickup",
     href: '/faqs',
     Icon: IoPersonOutline,
   },
   {
     title: 'What if my flight is delayed?',
-    desktopSub: 'Complimentary 60-min wait time',
-    mobileSub: 'Flight tracking includes 60 min complimentary wait.',
+    desktopSub: 'We track your flight and adjust your pickup',
+    mobileSub: 'We track your flight and adjust your pickup',
     href: '/faqs',
     IconDesktop: IoTimeOutline,
     IconMobile: MdFlight,
@@ -38,18 +38,17 @@ export default function FrequentInquiries() {
       <div className={styles.shell}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>
-            <span className={styles.eyebrowDesktop}>Frequent Inquiries</span>
-            <span className={styles.eyebrowMobile}>Self-Service Protocols</span>
+            <span className={styles.eyebrowDesktop}>QUICK ANSWERS</span>
+            <span className={styles.eyebrowMobile}>QUICK ANSWERS</span>
           </p>
           <h2 id="frequent-inquiries-title" className={`${styles.title} ${playfair.className}`}>
-            Looking for immediate guidance?
+            Need an answer right now?
           </h2>
           <p className={styles.leadDesktop}>
-            Find instant answers regarding chauffeur meeting points, flight synchronization, and
-            cancellation rules.
+            These are the questions we're asked most often.
           </p>
           <p className={styles.leadMobile}>
-            Tap below for instant operational policies regarding itinerary alterations.
+            These are the questions we're asked most often.
           </p>
         </header>
 

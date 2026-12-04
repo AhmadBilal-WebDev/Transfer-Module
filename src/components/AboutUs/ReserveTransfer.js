@@ -12,32 +12,27 @@ export default function ReserveTransfer() {
             <IoStarOutline />
           </span>
 
-          <p className={styles.eyebrow}>Reserve Your Private Transfer</p>
+          <p className={styles.eyebrow}>TRAVEL WITH US</p>
 
           <h2 id="reserve-transfer-title" className={`${styles.title} ${playfair.className}`}>
-            Ready to book your
-            <br />
-            transfer?
+            Your driver is one <br /> booking away.
           </h2>
 
           <p className={styles.leadDesktop}>
-            Experience punctual, discreet chauffeur travel tailored to your schedule.
-            <br />
-            Instant confirmations with no surge pricing.
+            Tell us where you're starting and where you're heading.<br /> We'll handle the rest.
           </p>
 
           <p className={styles.leadMobile}>
-            Reserve your chauffeur in seconds. Guaranteed fixed rate and real-time flight tracking
-            included with every transfer.
+            Tell us where you're starting and where you're heading. We'll handle the rest.
           </p>
 
           <div className={styles.actions}>
             <Link href="/" className={styles.primaryBtn}>
-              Search transfers
+              Book a transfer
               <span className={styles.arrow} aria-hidden="true">→</span>
             </Link>
             <Link href="/contact-us" className={styles.secondaryBtn}>
-              Contact us
+              Talk to our team
             </Link>
           </div>
         </div>

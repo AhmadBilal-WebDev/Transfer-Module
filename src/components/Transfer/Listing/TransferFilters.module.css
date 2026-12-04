@@ -477,9 +477,9 @@
   cursor: pointer;
 }
 
-.filterPill:hover {
+/* .filterPill:hover {
   background: #004b95;
-}
+} */
 
 .filterPillActive {
   border: none;

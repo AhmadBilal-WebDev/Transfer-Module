@@ -10,7 +10,7 @@ export default function SearchBar() {
 
   return (
     <div className={styles.filterSection}>
-      <p className={styles.filterSectionTitle}>Search Model</p>
+      <p className={styles.filterSectionTitle}>Search By Model</p>
       <Autocomplete
         className={styles.filterInput}
         value={search || ''}

@@ -7,20 +7,20 @@ import styles from './MeetGreet.module.css';
 
 const STEPS = [
   {
-    title: 'Flight tracked live',
-    text: 'Share your flight number and we monitor delays, so your pickup moves with your landing.',
+    title: 'We track your flight',
+    text: "Add your flight number when you book, and we'll adjust for any delay.",
   },
   {
-    title: 'Met at arrivals',
-    text: 'Your driver is waiting for you at arrivals, ready to help with your bags.',
+    title: 'Your driver meets you inside',
+    text: 'Look for your name at arrivals. Your driver will help with your bags.',
   },
   {
-    title: '60 minutes free waiting',
-    text: 'No rush through immigration or baggage. Waiting time is on us.',
+    title: 'Take your time',
+    text: 'Passport control and baggage claim can be slow, so the first 60 minutes of waiting are free.',
   },
   {
-    title: 'Straight to your door',
-    text: 'Door to door at a fixed price, with no surge and no surprises.',
+    title: 'Ride straight to your stay',
+    text: 'Head directly to your hotel, home or meeting.',
   },
 ];
 
@@ -61,7 +61,7 @@ export default function MeetGreet() {
                   <p className={styles.statusLabel}>Flight status</p>
                   <p className={styles.statusValue}>
                     <span className={styles.statusDot} aria-hidden="true" />
-                    Landed · driver waiting
+                    Flight status · Landed · Driver waiting
                   </p>
                 </div>
               </aside>
@@ -69,22 +69,21 @@ export default function MeetGreet() {
           </div>
 
           <div className={styles.contentCol}>
-            <p className={styles.eyebrow}>Meet &amp; greet</p>
+            <p className={styles.eyebrow}>AIRPORT ARRIVALS</p>
 
             <h2 className={`${styles.title} ${playfair.className}`}>
-              From landing to your
-              <br />
-              door, <em className={styles.titleEm}>handled.</em>
+              Landed? Your driver is already waiting.
+              {/* door, <em className={styles.titleEm}>handled.</em> */}
             </h2>
 
             <p className={styles.subtitle}>
-              Every airport transfer is built around your arrival, not a fixed pickup time.
+              Here's what happens from the moment your plane touches down.
             </p>
 
             <ol className={styles.steps}>
               {STEPS.map((step, index) => (
                 <li
-                  key={step.title}
+                  key={`meet-greet-step-${index}`}
                   className={`${styles.step} ${index === 0 ? styles.stepActive : ''}`}
                 >
                   <span className={styles.stepIndex} aria-hidden="true">
@@ -99,7 +98,7 @@ export default function MeetGreet() {
             </ol>
 
             <button type="button" className={styles.cta} onClick={handleBook}>
-              Book a transfer
+              Book an airport pickup
               <span className={styles.ctaArrow} aria-hidden="true">
                 →
               </span>

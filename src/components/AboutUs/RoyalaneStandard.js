@@ -9,34 +9,34 @@ import styles from './RoyalaneStandard.module.css';
 
 const features = [
   {
-    title: 'Fixed prices shown upfront',
-    desc: 'No metering, surge, or unexpected toll charges.',
-    mobileTitle: 'Fixed prices shown upfront',
+    title: 'Business travellers',
+    desc: 'Reliable rides to meetings, hotels and airports',
+    mobileTitle: 'Reliable rides to meetings, hotels and airports',
   },
   {
-    title: 'Complimentary wait time',
-    desc: '60 minutes free at airport arrivals after landing.',
-    mobileTitle: 'Complimentary wait time',
+    title: 'Families',
+    desc: 'Room for everyone, with child seats on request',
+    mobileTitle: 'Room for everyone, with child seats on request',
   },
   {
-    title: 'Free cancellation',
-    desc: 'Cancel up to 24 hours prior without penalty.',
-    mobileTitle: 'Free cancellation options',
+    title: 'Groups',
+    desc: 'Vans and larger vehicles that keep everyone together',
+    mobileTitle: 'Vans and larger vehicles that keep everyone together',
   },
   {
-    title: 'Secure card payment',
-    desc: '256-bit encrypted checkout with immediate receipt.',
-    mobileTitle: 'Secure card payment',
+    title: 'Event guests',
+    desc: 'Planned pickups for weddings, conferences and celebrations',
+    mobileTitle: 'Planned pickups for weddings, conferences and celebrations',
   },
   {
-    title: 'Private and shared options',
-    desc: 'Choose exclusive VIP limos or premium shuttles.',
-    mobileTitle: 'Private and shared options',
+    title: 'Holidaymakers and pilgrims',
+    desc: 'Calm, comfortable rides for trips that matter',
+    mobileTitle: 'Calm, comfortable rides for trips that matter',
   },
   {
-    title: 'English-speaking support',
-    desc: 'Multilingual concierge reachable 24/7 via WhatsApp or call.',
-    mobileTitle: 'English-speaking concierge support',
+    title: 'Hotels and travel partners',
+    desc: 'Dependable transfers for the guests you look after',
+    mobileTitle: 'Dependable transfers for the guests you look after',
   },
 ];
 
@@ -47,17 +47,16 @@ export default function RoyalaneStandard() {
         <div className={styles.grid}>
           <div className={styles.copyCol}>
             <p className={styles.eyebrow}>
-              <span className={styles.eyebrowDesktop}>The Royalane Standard</span>
-              <span className={styles.eyebrowMobile}>Client Assurance</span>
+              <span className={styles.eyebrowDesktop}>Who We Help</span>
+              <span className={styles.eyebrowMobile}>Who We Help</span>
             </p>
 
             <h2 id="royalane-standard-title" className={`${styles.title} ${playfair.className}`}>
-              Why discerning travellers choose Royalane
+              Travellers we're proud to look after
             </h2>
 
             <p className={styles.lead}>
-              Designed from the wheels up for zero stress, frictionless transfers, and discreet
-              executive comfort.
+              Whoever you are and wherever you're going, there's a Royalane ride that fits.
             </p>
 
             <ul className={styles.features}>
@@ -81,17 +80,17 @@ export default function RoyalaneStandard() {
               <article className={styles.quoteCard}>
                 <div className={styles.quoteTop}>
                   <span className={styles.quoteBadge}>
-                    <span className={styles.quoteBadgeDesktop}>Confirmed Quote</span>
-                    <span className={styles.quoteBadgeMobile}>Confirmed Quote Spec</span>
+                    <span className={styles.quoteBadgeDesktop}>OUR GOAL</span>
+                    <span className={styles.quoteBadgeMobile}>OUR GOAL</span>
                   </span>
-                  <span className={styles.quoteStatusDesktop}>Instant Confirmation</span>
-                  <span className={styles.quoteStatusMobile}>Instant Lock</span>
+                  <span className={styles.quoteStatusDesktop}>Booked in minutes</span>
+                  <span className={styles.quoteStatusMobile}>Booked in minutes</span>
                 </div>
 
                 <h3 className={`${styles.quoteTitle} ${playfair.className}`}>
-                  Executive Airport Shuttle
+                  Make every transfer the easiest part of your trip.
                 </h3>
-                <p className={styles.quoteVehicle}>Mercedes-Benz V-Class or EQV</p>
+                <p className={styles.quoteVehicle}>From the moment you book to the moment you arrive, we want every ride to feel simple.</p>
 
                 <div className={styles.routeBox}>
                   <div className={styles.routeItem}>
@@ -115,15 +114,15 @@ export default function RoyalaneStandard() {
                     <span><PiSuitcaseRolling aria-hidden="true" /> 4 Luggage</span>
                   </div>
                   <div className={styles.metaExtras}>
-                    <span><IoTimeOutline aria-hidden="true" /> Complimentary 60m Wait</span>
-                    <span><MdFlight aria-hidden="true" /> Flight Tracking</span>
+                    <span><IoTimeOutline aria-hidden="true" /> Met on time</span>
+                    <span><MdFlight aria-hidden="true" /> Arrive relaxed</span>
                   </div>
                 </div>
 
                 <div className={styles.quoteFooterDesktop}>
-                  <p className={`${styles.price} ${playfair.className}`}>GBP £50.26</p>
+                  <p className={`${styles.price} ${playfair.className}`}>GBP 50.26</p>
                   <Link href="/" className={styles.detailBtn}>
-                    View Detail
+                    Book your transfer
                   </Link>
                 </div>
 

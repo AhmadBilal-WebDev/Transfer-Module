@@ -18,7 +18,7 @@ export default function ResetFilter({ setActiveDrawer, variant = 'sidebar' }) {
       <div className={styles.sidebarFooter}>
         <button type="button" onClick={handleReset} className={styles.applyBtn}>
           <MdRefresh className={styles.applyBtnIcon} aria-hidden="true" />
-          Reset all filters
+          Reset All Filters
         </button>
         <p className={styles.fleetNote}>
           Displaying {totalTransfers} verified fleet vehicle{totalTransfers !== 1 ? 's' : ''}
